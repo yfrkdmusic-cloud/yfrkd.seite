@@ -1,857 +1,698 @@
 
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08060d">
+<meta name="theme-color" content="#08070b">
 <title>YFRKD — Official Artist Website</title>
-<meta name="description" content="Official website of YFRKD — Phonk Artist and Songwriter from Dortmund, Germany.">
+<meta name="description" content="Official website of YFRKD — Artist, Songwriter and independent music project.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #08060d;
-  --panel: #100b19;
-  --panel2: #171020;
-  --purple: #a855f7;
-  --violet: #7c3aed;
-  --light: #d8b4fe;
-  --white: #f7f2ff;
-  --muted: #a69ab4;
-  --border: rgba(168,85,247,.22);
+  --bg: #08070b;
+  --panel: #100e15;
+  --panel2: #15121c;
+  --text: #eeeaf4;
+  --muted: #a49cac;
+  --accent: #b58aff;
+  --accent-soft: #9270c7;
+  --line: rgba(181,138,255,.22);
+  --glow: 0 0 22px rgba(181,138,255,.10);
+  --radius: 18px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
 }
 
 body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 19px;
-  min-height: 100vh;
-  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(120,76,170,.10), transparent 38%),
+    radial-gradient(ellipse at 10% 85%, rgba(91,56,128,.08), transparent 35%),
+    var(--bg);
 }
 
-body::before {
-  content: "";
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+#intro {
   position: fixed;
   inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 15% 15%, rgba(124,58,237,.15), transparent 38%),
-    radial-gradient(ellipse at 85% 75%, rgba(168,85,247,.10), transparent 38%);
+  z-index: 1000;
+  background: #070609;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity .8s ease, visibility .8s ease;
 }
 
-button, a {
-  font: inherit;
+#intro.hide { opacity: 0; visibility: hidden; }
+
+.intro-small {
+  color: #b8afc3;
+  font-size: 11px;
+  letter-spacing: 7px;
+  margin-bottom: 15px;
+  animation: introUp 1s ease both;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.intro-logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(54px, 13vw, 112px);
+  font-weight: 700;
+  letter-spacing: 9px;
+  color: #f4effb;
+  text-shadow: 0 0 24px rgba(181,138,255,.18);
+  animation: introUp 1.2s ease both;
 }
 
-button {
-  color: inherit;
+.intro-line {
+  height: 1px;
+  width: min(280px, 60vw);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  margin-top: 24px;
+  animation: lineIn 1.8s ease both;
 }
 
-.topbar {
-  position: fixed;
-  z-index: 100;
-  top: 0;
-  left: 0;
-  width: 100%;
+.intro-skip {
+  position: absolute;
+  bottom: 30px;
+  color: #88818f;
+  border: 1px solid rgba(255,255,255,.12);
+  background: transparent;
+  border-radius: 30px;
+  padding: 9px 18px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@keyframes introUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lineIn {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+#site {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+#site.ready { opacity: 1; }
+
+header {
+  flex-shrink: 0;
   min-height: 76px;
+  padding: 0 5.5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 5%;
-  background: rgba(8,6,13,.92);
+  gap: 25px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  background: rgba(8,7,11,.82);
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
 }
 
-.logo {
-  font-family: 'Orbitron', sans-serif;
-  font-weight: 900;
-  font-size: 25px;
+.brand {
+  color: var(--text);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
   letter-spacing: 3px;
-  color: var(--white);
-  text-shadow: 0 0 18px rgba(168,85,247,.8);
+  text-decoration: none;
   white-space: nowrap;
 }
+.brand span { color: var(--accent); }
 
-.logo span {
-  color: var(--purple);
-}
-
-.nav {
+nav {
   display: flex;
   align-items: center;
-  gap: 23px;
+  justify-content: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  color: #aaa3b2;
+  background: transparent;
+  border: 0;
+  padding: 10px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+.nav-btn:hover, .nav-btn.active {
+  color: #e7d8ff;
+  background: rgba(181,138,255,.08);
+}
+.nav-btn.active { box-shadow: inset 0 -1px var(--accent); }
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
 }
 
-.nav button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--muted);
-  font-family: 'Orbitron', sans-serif;
+.tool-btn {
+  border: 1px solid rgba(255,255,255,.13);
+  color: #d7d0df;
+  background: rgba(255,255,255,.025);
+  border-radius: 9px;
+  padding: 8px 11px;
   font-size: 10px;
   letter-spacing: 1px;
-  transition: .25s;
-  padding: 9px 0;
+  transition: .2s;
 }
-
-.nav button:hover,
-.nav button.active {
-  color: var(--light);
-  text-shadow: 0 0 12px var(--purple);
-}
-
-.menu-toggle {
-  display: none;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  border-radius: 8px;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-family: 'Orbitron', sans-serif;
-  color: var(--light);
+.tool-btn:hover {
+  border-color: var(--accent-soft);
+  color: #e8d9ff;
 }
 
 main {
-  padding-top: 76px;
-  min-height: 100vh;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
 }
 
 .page {
-  display: none;
-  width: 100%;
-  min-height: calc(100vh - 76px);
-  animation: appear .45s ease;
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: clamp(24px, 4vw, 54px) 7%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .28s ease, transform .28s ease, visibility .28s;
+  scrollbar-width: thin;
+  scrollbar-color: #514163 transparent;
 }
-
 .page.active {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(9px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
-  padding: 75px 0;
-}
+.page-inner { max-width: 1180px; margin: 0 auto; }
 
 .eyebrow {
-  color: var(--light);
-  font-family: 'Orbitron', sans-serif;
+  color: var(--accent);
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 15px;
 }
 
 h1, h2, h3 {
-  font-family: 'Orbitron', sans-serif;
-  text-transform: uppercase;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
 }
-
 h1 {
-  font-size: clamp(42px, 8vw, 88px);
-  line-height: 1.1;
-  letter-spacing: 3px;
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -3px;
 }
-
 h2 {
-  font-size: clamp(27px, 4vw, 43px);
-  margin-bottom: 22px;
-  letter-spacing: 2px;
+  font-size: clamp(29px, 4vw, 46px);
+  letter-spacing: -1.5px;
+  margin-bottom: 18px;
 }
-
-h3 {
-  font-size: 15px;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-
+h3 { font-size: 19px; margin-bottom: 10px; }
 p {
-  color: #c9bfd3;
+  color: var(--muted);
   line-height: 1.8;
-  margin-bottom: 17px;
+  font-size: 14px;
 }
+.accent { color: var(--accent); }
+.muted { color: var(--muted); }
 
-.purple {
-  color: var(--purple);
-  text-shadow: 0 0 22px rgba(168,85,247,.5);
-}
-
-.hero {
-  min-height: calc(100vh - 76px);
+.section-heading {
   display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(90deg, rgba(8,6,13,.96), rgba(8,6,13,.58), rgba(8,6,13,.83)),
-    linear-gradient(0deg, var(--bg), transparent 40%),
-    url("assets/yfrkd-banner.webp") center/cover no-repeat;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  right: -120px;
-  top: 15%;
-  border-radius: 50%;
-  background: rgba(124,58,237,.16);
-  filter: blur(100px);
-  pointer-events: none;
-}
-
-.hero-content {
-  width: min(1120px, 90%);
-  margin: auto;
-  padding: 80px 0;
-  position: relative;
-  z-index: 2;
-}
-
-.hero h1 {
-  max-width: 800px;
-}
-
-.hero-subtitle {
-  font-size: 25px;
-  color: var(--light);
-  margin: 23px 0 12px;
-  letter-spacing: 2px;
-}
-
-.hero-description {
-  max-width: 560px;
-  font-size: 21px;
-}
-
-.motto {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 12px;
-  letter-spacing: 5px;
-  color: var(--light);
-  margin-top: 38px;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 30px;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 22px;
-  border: 1px solid var(--purple);
-  border-radius: 5px;
-  background: var(--purple);
-  color: #100719;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  cursor: pointer;
-  transition: .25s;
+  gap: 9px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 9px;
+  padding: 12px 19px;
+  background: rgba(181,138,255,.10);
+  color: #eee4ff;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .2s ease;
 }
-
 .btn:hover {
-  background: transparent;
-  color: var(--light);
-  box-shadow: 0 0 24px rgba(168,85,247,.25);
+  background: rgba(181,138,255,.18);
+  box-shadow: var(--glow);
   transform: translateY(-2px);
 }
-
-.btn.outline {
+.btn.secondary {
+  border-color: rgba(255,255,255,.16);
   background: transparent;
-  color: var(--light);
-}
-
-.btn.outline:hover {
-  background: var(--purple);
-  color: #100719;
-}
-
-.section-heading {
-  margin-bottom: 45px;
-}
-
-.section-heading p {
-  max-width: 620px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  color: #d0c9d8;
 }
 
 .card {
-  padding: 27px;
-  background: linear-gradient(145deg, rgba(23,16,32,.96), rgba(12,9,18,.96));
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  transition: .25s;
+  background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: var(--radius);
+  padding: 25px;
+  transition: .25s ease;
 }
-
 .card:hover {
-  border-color: rgba(168,85,247,.7);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 35px rgba(124,58,237,.12);
+  border-color: var(--line);
+  transform: translateY(-3px);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 17px;
+}
+.grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+.hero {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 45px;
+}
+.hero-copy p { max-width: 520px; margin: 23px 0 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero-art {
+  min-height: 390px;
+  height: min(58vh, 570px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(8,7,11,.05), rgba(8,7,11,.8)),
+    url("images/yfrkd-banner.jpg") center/cover,
+    radial-gradient(circle at 50% 40%, #38264d, #100d16 65%);
+  box-shadow: var(--glow);
+}
+.hero-art::after {
+  content: "YFRKD";
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  font: 700 clamp(38px, 6vw, 72px) "Space Grotesk", sans-serif;
+  letter-spacing: 5px;
+  color: rgba(255,255,255,.85);
+  text-shadow: 0 0 25px rgba(181,138,255,.22);
+}
+.hero-art-label {
+  position: absolute;
+  top: 22px;
+  left: 23px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #e4d8f3;
 }
 
-.card p:last-child {
-  margin-bottom: 0;
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 34px;
 }
-
-.card-tag {
-  color: var(--purple);
-  font-family: 'Orbitron', sans-serif;
+.stat strong {
+  display: block;
+  font: 600 21px "Space Grotesk", sans-serif;
+  color: #eeeaf4;
+}
+.stat span {
+  color: #8e8798;
   font-size: 9px;
   letter-spacing: 2px;
-  margin-bottom: 16px;
-  display: block;
+  text-transform: uppercase;
 }
 
-.about-intro {
-  font-size: 25px;
-  color: var(--light);
-  line-height: 1.5;
-  margin-bottom: 28px;
-}
+.release-card { min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; }
+.release-number { color: var(--accent); font-size: 10px; letter-spacing: 3px; }
+.release-card a { color: #e5d8f8; text-decoration: none; font-size: 12px; }
 
-.about-block {
-  border-left: 2px solid var(--purple);
-  padding: 5px 0 5px 23px;
-  margin: 35px 0;
-}
-
-.about-block h3 {
-  color: var(--light);
-}
-
-.quote {
-  margin-top: 45px;
-  padding: 35px;
-  border: 1px solid var(--border);
-  background: linear-gradient(120deg, rgba(124,58,237,.16), rgba(16,11,25,.5));
-  text-align: center;
-  border-radius: 9px;
-}
-
-.quote strong {
-  display: block;
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(18px, 3vw, 28px);
-  letter-spacing: 4px;
-  color: var(--light);
-  text-shadow: 0 0 20px var(--purple);
-}
-
-.track {
+.fact {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  font-size: 13px;
 }
+.fact span:first-child { color: #928a9c; }
+.fact span:last-child { color: #eeeaf4; text-align: right; }
 
-.track-info {
-  flex: 1;
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
 }
-
-.track-number {
-  font-family: 'Orbitron', sans-serif;
-  color: var(--purple);
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-.status {
-  display: inline-block;
-  color: var(--light);
-  border: 1px solid var(--border);
-  padding: 6px 10px;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
-  letter-spacing: 1px;
-  border-radius: 3px;
-  margin-top: 10px;
-}
-
-.project-feature {
-  padding: 45px;
-  background:
-    linear-gradient(110deg, rgba(8,6,13,.97), rgba(35,16,55,.84)),
-    radial-gradient(circle at 90% 50%, rgba(168,85,247,.25), transparent 50%);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-
-.project-feature h3 {
-  font-size: 23px;
-  color: var(--light);
-}
-
-.gallery-placeholder {
-  min-height: 210px;
+.gallery-item {
+  min-height: 190px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #21172d, #0d0b11);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border: 1px dashed rgba(168,85,247,.45);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(124,58,237,.12), rgba(16,11,25,.6));
-  color: var(--muted);
-  font-family: 'Orbitron', sans-serif;
+  align-items: end;
+  padding: 17px;
+  color: #e8dff1;
   font-size: 11px;
   letter-spacing: 2px;
-  padding: 20px;
+  overflow: hidden;
+  position: relative;
 }
-
-.info-line {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
+.gallery-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .7;
 }
+.gallery-item span { position: relative; z-index: 1; }
 
-.info-line span:first-child {
-  color: var(--muted);
-}
-
-.info-line span:last-child {
-  color: var(--light);
-  text-align: right;
-}
-
-.contact-box {
-  text-align: center;
-  padding: 45px 25px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: linear-gradient(145deg, rgba(124,58,237,.14), rgba(16,11,25,.7));
-}
-
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 25px 5%;
+.social-link {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  flex-wrap: wrap;
-  color: var(--muted);
-  font-size: 15px;
+  color: #e8e1ef;
+  text-decoration: none;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-size: 14px;
 }
+.social-link span:last-child { color: var(--accent); }
 
-.footer-brand {
-  font-family: 'Orbitron', sans-serif;
-  color: var(--light);
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.footer small {
+input, textarea, select {
+  width: 100%;
+  background: #0c0a10;
+  border: 1px solid rgba(255,255,255,.13);
+  color: var(--text);
+  padding: 13px 14px;
+  border-radius: 9px;
+  outline: none;
+  margin: 7px 0 15px;
   font-size: 13px;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent-soft); }
+textarea { min-height: 120px; resize: vertical; }
+label { font-size: 11px; color: #b8afc3; letter-spacing: .5px; }
+
+.guest-entry {
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 13px 0;
+}
+.guest-entry strong { font-size: 13px; color: #e9e1f1; }
+.guest-entry p { font-size: 12px; margin-top: 5px; }
+
+.faq-item {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.faq-item summary {
+  cursor: pointer;
+  color: #e7e0ed;
+  font-size: 14px;
+}
+.faq-item p { padding-top: 12px; }
+
+footer {
+  min-height: 43px;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 0 5.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #77717f;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+footer span { color: var(--accent-soft); }
+
+#settings {
+  position: fixed;
+  z-index: 100;
+  right: 20px;
+  top: 85px;
+  width: min(340px, calc(100vw - 40px));
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(16,14,21,.97);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 50px rgba(0,0,0,.5);
+  display: none;
+}
+#settings.open { display: block; }
+.settings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.settings-head h3 { margin: 0; }
+.close-settings {
+  color: #aaa;
+  background: none;
+  border: 0;
+  font-size: 22px;
+}
+.settings-label {
+  display: block;
+  margin-top: 15px;
+  color: #a89fb2;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#seasonCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .55;
 }
 
 @media (max-width: 950px) {
-  .nav {
-    gap: 13px;
-  }
-  .nav button {
-    font-size: 8px;
-  }
+  header { padding: 0 3%; gap: 12px; }
+  .brand { font-size: 20px; }
+  .nav-btn { padding: 9px 8px; font-size: 10px; }
+  .hero { gap: 25px; }
+  .grid.three { grid-template-columns: repeat(2,1fr); }
 }
 
-@media (max-width: 760px) {
-  .topbar {
-    min-height: 68px;
-    padding: 10px 5%;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    padding: 18px 5% 25px;
-    background: rgba(8,6,13,.98);
-    border-bottom: 1px solid var(--border);
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  .nav.open {
+@media (max-width: 650px) {
+  header {
+    min-height: auto;
+    padding: 13px 17px 10px;
     display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
   }
-
-  .nav button {
-    text-align: left;
-    padding: 13px 8px;
-    font-size: 10px;
-    border-bottom: 1px solid rgba(168,85,247,.12);
+  .brand { font-size: 21px; }
+  .header-tools { justify-self: end; }
+  nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    width: 100%;
+    padding-bottom: 3px;
   }
-
-  main {
-    padding-top: 68px;
-  }
-
-  .page {
-    min-height: calc(100vh - 68px);
-  }
-
-  .hero {
-    min-height: calc(100vh - 68px);
-    background-position: 60% center;
-  }
-
-  .container {
-    padding: 55px 0;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-feature {
-    padding: 27px;
-  }
-
-  .track {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .info-line {
-    font-size: 17px;
-  }
+  .nav-btn { padding: 9px 11px; }
+  .page { padding: 28px 20px; }
+  .hero { grid-template-columns: 1fr; gap: 25px; align-content: start; }
+  .hero-art { min-height: 240px; height: 34vh; }
+  .grid, .grid.three { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2,1fr); }
+  .gallery-item { min-height: 145px; }
+  .section-heading { align-items: start; flex-direction: column; }
+  footer { padding: 0 17px; font-size: 8px; }
+  .stat-row { gap: 20px; }
+  h1 { letter-spacing: -2px; }
 }
 
-@media (max-width: 380px) {
-  .hero-description {
-    font-size: 19px;
-  }
-
-  .motto {
-    letter-spacing: 3px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <a href="#" class="logo" onclick="showPage('home'); return false;">
-    YFRKD<span>.</span>
-  </a>
+<div id="intro">
+  <div class="intro-small">WELCOME TO</div>
+  <div class="intro-logo">YFRKD.</div>
+  <div class="intro-line"></div>
+  <button class="intro-skip" onclick="enterSite()">SKIP INTRO</button>
+</div>
 
-  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menü öffnen">
-    MENU ☰
-  </button>
+<canvas id="seasonCanvas"></canvas>
 
-  <nav class="nav" id="navigation">
-    <button class="active" data-page="home" onclick="showPage('home')">HOME</button>
-    <button data-page="music" onclick="showPage('music')">MUSIC</button>
-    <button data-page="about" onclick="showPage('about')">ABOUT ME</button>
-    <button data-page="projects" onclick="showPage('projects')">PROJECTS</button>
-    <button data-page="news" onclick="showPage('news')">NEWS</button>
-    <button data-page="gallery" onclick="showPage('gallery')">GALLERY</button>
-    <button data-page="press" onclick="showPage('press')">PRESS KIT</button>
-    <button data-page="contact" onclick="showPage('contact')">CONTACT</button>
+<div id="site">
+<header>
+  <a class="brand" href="#" onclick="showPage('home');return false;">YFRKD<span>.</span></a>
+
+  <nav id="mainNav">
+    <button class="nav-btn active" data-page="home" onclick="showPage('home')" data-en="Home" data-de="Start">Home</button>
+    <button class="nav-btn" data-page="music" onclick="showPage('music')" data-en="Music" data-de="Musik">Music</button>
+    <button class="nav-btn" data-page="about" onclick="showPage('about')" data-en="About" data-de="Über mich">About</button>
+    <button class="nav-btn" data-page="projects" onclick="showPage('projects')" data-en="Projects" data-de="Projekte">Projects</button>
+    <button class="nav-btn" data-page="news" onclick="showPage('news')" data-en="News" data-de="News">News</button>
+    <button class="nav-btn" data-page="press" onclick="showPage('press')" data-en="Press Kit" data-de="Press Kit">Press Kit</button>
+    <button class="nav-btn" data-page="gallery" onclick="showPage('gallery')" data-en="Gallery" data-de="Galerie">Gallery</button>
+    <button class="nav-btn" data-page="contact" onclick="showPage('contact')" data-en="Contact" data-de="Kontakt">Contact</button>
   </nav>
+
+  <div class="header-tools">
+    <button class="tool-btn" id="langBtn" onclick="toggleLanguage()">DE</button>
+    <button class="tool-btn" onclick="toggleSettings()">⚙</button>
+  </div>
 </header>
 
 <main>
 
 <!-- HOME -->
 <section class="page active" id="home">
-  <div class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">OFFICIAL ARTIST WEBSITE</div>
-      <h1>WELCOME TO<br><span class="purple">YFRKD</span></h1>
-      <div class="hero-subtitle">PHONK ARTIST · SONGWRITER</div>
-      <p class="hero-description">
-        Welcome to my world. Discover my music, my projects
-        and the story behind the name.
-      </p>
-      <div class="actions">
-        <button class="btn" onclick="showPage('music')">DISCOVER MY MUSIC</button>
-        <button class="btn outline" onclick="showPage('about')">ABOUT YFRKD</button>
+  <div class="page-inner hero">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="Independent Artist · Germany" data-de="Unabhängiger Künstler · Deutschland">Independent Artist · Germany</div>
+      <h1>Dream big.<br><span class="accent">Stay real.</span></h1>
+      <p data-en="Welcome to the official world of YFRKD. Music, creativity and a vision built around sound, atmosphere and individuality." data-de="Willkommen in der offiziellen Welt von YFRKD. Musik, Kreativität und eine Vision – geprägt von Sound, Atmosphäre und Individualität.">Welcome to the official world of YFRKD. Music, creativity and a vision built around sound, atmosphere and individuality.</p>
+      <div class="hero-actions">
+        <button class="btn" onclick="showPage('music')" data-en="EXPLORE MUSIC ↗" data-de="MUSIK ENTDECKEN ↗">EXPLORE MUSIC ↗</button>
+        <button class="btn secondary" onclick="showPage('about')" data-en="DISCOVER YFRKD" data-de="YFRKD ENTDECKEN">DISCOVER YFRKD</button>
       </div>
-      <div class="motto">DREAM BIG. STAY REAL.</div>
+      <div class="stat-row">
+        <div class="stat"><strong>YFRKD</strong><span>Artist Name</span></div>
+        <div class="stat"><strong>独立</strong><span data-en="Independent" data-de="Unabhängig">Independent</span></div>
+        <div class="stat"><strong>DE / EN</strong><span>Worldwide</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-art-label">OFFICIAL ARTIST WEBSITE</div>
     </div>
   </div>
 </section>
 
 <!-- MUSIC -->
 <section class="page" id="music">
-  <div class="container">
+  <div class="page-inner">
     <div class="section-heading">
-      <div class="eyebrow">THE SOUND OF YFRKD</div>
-      <h2>MY <span class="purple">MUSIC</span></h2>
-      <p>
-        Dark atmospheres. Deep bass. Powerful energy.
-        Explore my musical world and discover my sound.
-      </p>
+      <div>
+        <div class="eyebrow">YFRKD SOUND</div>
+        <h2 data-en="Music & Releases" data-de="Musik & Releases">Music & Releases</h2>
+        <p data-en="Explore the sound. Discover the releases." data-de="Entdecke den Sound und die Releases.">Explore the sound. Discover the releases.</p>
+      </div>
+      <a class="btn" href="https://on.soundcloud.com/QiqeuRt7Ylx8NGRGUp" target="_blank" rel="noopener">SOUNDCLOUD ↗</a>
     </div>
 
-    <div class="grid">
-
-      <div class="card">
-        <span class="card-tag">RELEASE / PROJECT</span>
-        <div class="track">
-          <div class="track-info">
-            <div class="track-number">01 / YFRKD</div>
-            <h3>NACHT OHNE ZIEL</h3>
-            <p>A project from my musical journey.</p>
-            <span class="status">RELEASE PROJECT</span>
-          </div>
-          <a class="btn outline" target="_blank"
-             href="https://soundcloud.com/search?q=YFRKD%20Nacht%20ohne%20Ziel">
-             LISTEN
-          </a>
+    <div class="grid three" id="releaseGrid">
+      <div class="card release-card">
+        <div class="release-number">LATEST RELEASES</div>
+        <div>
+          <h3 data-en="New music coming soon" data-de="Neue Musik kommt bald">New music coming soon</h3>
+          <p data-en="New sounds and projects are in progress. Follow YFRKD to stay updated." data-de="Neue Sounds und Projekte sind in Arbeit. Folge YFRKD, um nichts zu verpassen.">New sounds and projects are in progress. Follow YFRKD to stay updated.</p>
         </div>
+        <a href="https://on.soundcloud.com/QiqeuRt7Ylx8NGRGUp" target="_blank" rel="noopener">LISTEN ON SOUNDCLOUD ↗</a>
       </div>
-
-      <div class="card">
-        <span class="card-tag">SOUND / NIGHTDRIVE</span>
-        <div class="track">
-          <div class="track-info">
-            <div class="track-number">02 / YFRKD</div>
-            <h3>RUSSIAN NIGHT</h3>
-            <p>Russian-inspired Phonk and night-drive energy.</p>
-            <span class="status">SOUNDCLOUD PROJECT</span>
-          </div>
-          <a class="btn outline" target="_blank"
-             href="https://soundcloud.com/search?q=YFRKD%20Russian%20Night">
-             LISTEN
-          </a>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">INSTRUMENTAL</span>
-        <div class="track">
-          <div class="track-info">
-            <div class="track-number">03 / YFRKD</div>
-            <h3>ZERO LIMITS</h3>
-            <p>Driving beats and a powerful sound.</p>
-            <span class="status">MUSIC PROJECT</span>
-          </div>
-          <a class="btn outline" target="_blank"
-             href="https://soundcloud.com/search?q=YFRKD%20Zero%20Limits">
-             LISTEN
-          </a>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">INSTRUMENTAL</span>
-        <div class="track">
-          <div class="track-info">
-            <div class="track-number">04 / YFRKD</div>
-            <h3>NO BRAKES</h3>
-            <p>Energy, bass and a sound made for the road.</p>
-            <span class="status">MUSIC PROJECT</span>
-          </div>
-          <a class="btn outline" target="_blank"
-             href="https://soundcloud.com/search?q=YFRKD%20No%20Brakes">
-             LISTEN
-          </a>
-        </div>
-      </div>
-
     </div>
 
-    <div class="actions">
-      <a class="btn" target="_blank" href="https://soundcloud.com/search?q=YFRKD">
-        FIND YFRKD ON SOUNDCLOUD
-      </a>
+    <div class="card" style="margin-top:20px">
+      <div class="eyebrow">THE SOUND</div>
+      <h3>Phonk · Electronic · Nightdrive</h3>
+      <p data-en="Driven by deep bass, atmospheric melodies, powerful rhythms and late-night energy." data-de="Geprägt von tiefem Bass, atmosphärischen Melodien, kraftvollen Rhythmen und Nightdrive-Energie.">Driven by deep bass, atmospheric melodies, powerful rhythms and late-night energy.</p>
     </div>
   </div>
 </section>
 
-<!-- ABOUT ME -->
+<!-- ABOUT -->
 <section class="page" id="about">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">THE PERSON BEHIND THE NAME</div>
-      <h2>ABOUT <span class="purple">ME</span></h2>
-      <p class="about-intro">
-        More than just a name. More than just music.
-        This is my story.
-      </p>
+  <div class="page-inner">
+    <div class="eyebrow">THE PERSON BEHIND THE SOUND</div>
+    <h2 data-en="About YFRKD" data-de="Über YFRKD">About YFRKD</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 data-en="The vision" data-de="Die Vision">The vision</h3>
+        <p data-en="YFRKD is an independent artist and songwriter from Germany. The project combines music, visual identity and a distinctive atmosphere. Every release is part of a bigger vision: creating a sound and world of its own." data-de="YFRKD ist ein unabhängiger Künstler und Songwriter aus Deutschland. Das Projekt verbindet Musik, visuelle Identität und eine eigene Atmosphäre. Jeder Release ist Teil einer größeren Vision: einen unverwechselbaren Sound und eine eigene Welt zu erschaffen.">YFRKD is an independent artist and songwriter from Germany. The project combines music, visual identity and a distinctive atmosphere. Every release is part of a bigger vision: creating a sound and world of its own.</p>
+      </div>
+      <div class="card">
+        <h3 data-en="Artist profile" data-de="Künstlerprofil">Artist profile</h3>
+        <div class="fact"><span>Artist</span><span>YFRKD</span></div>
+        <div class="fact"><span>Role</span><span>Artist / Songwriter</span></div>
+        <div class="fact"><span>Based in</span><span>Germany</span></div>
+        <div class="fact"><span>Genres</span><span>Phonk / Electronic</span></div>
+        <div class="fact"><span>Community</span><span>MFL</span></div>
+      </div>
     </div>
-
-    <div class="about-block">
-      <h3>WHO I AM</h3>
-      <p>
-        Mein Name ist YFRKD. Ich wurde am 15. Oktober 2001 geboren
-        und komme aus Dortmund, Deutschland. Hinter diesem
-        Künstlernamen steckt ein Mensch mit großen Träumen,
-        eigenen Vorstellungen und dem Wunsch, etwas Eigenes aufzubauen.
-      </p>
-      <p>
-        Musik ist für mich mehr als nur ein paar Beats und Melodien.
-        Sie ist eine Möglichkeit, Gefühle, Gedanken und Ideen in
-        einen eigenen Sound zu verwandeln. Ich möchte Musik erschaffen,
-        die Menschen mitnimmt, Energie vermittelt und im Kopf bleibt.
-      </p>
-    </div>
-
-    <div class="about-block">
-      <h3>MY SOUND</h3>
-      <p>
-        Musikalisch bewege ich mich hauptsächlich im Bereich Phonk,
-        insbesondere Russian Drift Phonk, Nightdrive und energiegeladene
-        elektronische Sounds.
-      </p>
-      <p>
-        Ich liebe tiefe 808-Bässe, markante Kicks, dunkle Atmosphären
-        und kraftvolle Drops. Meine Musik soll dieses besondere Gefühl
-        vermitteln, nachts unterwegs zu sein, die Stadtlichter
-        vorbeiziehen zu sehen und für einen Moment alles um sich
-        herum zu vergessen.
-      </p>
-      <p>
-        Dabei möchte ich mich nicht auf einen einzigen Sound festlegen.
-        Ich probiere Neues aus, entwickle meine Ideen weiter und suche
-        ständig nach meinem eigenen musikalischen Wiedererkennungswert.
-      </p>
-    </div>
-
-    <div class="about-block">
-      <h3>THE PERSON BEHIND THE ARTIST</h3>
-      <p>
-        Ich bin jemand, der große Ziele hat und daran glaubt,
-        dass man auch ohne perfekten Start etwas aufbauen kann.
-        Nicht alles läuft immer nach Plan, aber genau darum geht es:
-        weitermachen, lernen und seinen eigenen Weg finden.
-      </p>
-      <p>
-        Ich möchte nicht einfach nur irgendein Künstler sein,
-        der Musik veröffentlicht. Ich möchte mir Schritt für Schritt
-        eine eigene Identität aufbauen – mit einem eigenen Sound,
-        einem eigenen Stil und einer Community, die meine Musik feiert.
-      </p>
-      <p>
-        Für mich zählt nicht nur, wie viele Menschen einen Song hören.
-        Es zählt auch, dass etwas davon hängen bleibt.
-      </p>
-    </div>
-
-    <div class="about-block">
-      <h3>MY JOURNEY</h3>
-      <p>
-        Als unabhängiger Künstler und Songwriter arbeite ich daran,
-        YFRKD immer weiterzuentwickeln. Ich veröffentliche meine Musik,
-        experimentiere mit neuen Sounds und setze meine kreativen
-        Vorstellungen in eigene Projekte um.
-      </p>
-      <p>
-        Als Künstler bei Music For Lifestyle (MFL) ist Musik ein
-        wichtiger Teil meines Weges. Ich stehe noch am Anfang meiner
-        Reise, aber meine Ziele sind größer als nur der nächste Release.
-      </p>
-      <p>
-        Ich weiß, dass Erfolg Zeit braucht. Deshalb konzentriere ich
-        mich darauf, meinen eigenen Weg zu gehen und mich von Release
-        zu Release weiterzuentwickeln.
-      </p>
-    </div>
-
-    <div class="quote">
-      <div class="eyebrow">MY MOTTO</div>
-      <strong>DREAM BIG. STAY REAL.</strong>
-      <p style="margin-top:20px">
-        Träume groß, bleib dir selbst treu und vergiss niemals,
-        wo du angefangen hast.
-      </p>
-      <p class="purple">This is YFRKD. And this is only the beginning.</p>
+    <div class="card" style="margin-top:18px">
+      <div class="eyebrow">MOTTO</div>
+      <h2 style="font-size:clamp(28px,4vw,42px)">DREAM BIG. <span class="accent">STAY REAL.</span></h2>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section class="page" id="projects">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">BEYOND THE MUSIC</div>
-      <h2>MY <span class="purple">PROJECTS</span></h2>
-      <p>
-        Different ideas. One identity. The journey of YFRKD.
-      </p>
-    </div>
-
-    <div class="project-feature">
-      <span class="card-tag">UPCOMING MUSIC PROJECT</span>
-      <h3>NIGHTDRIVE TAPE VOL. 1</h3>
-      <p>
-        Ein eigenes Musikprojekt mit Nightdrive-Vibes,
-        dunklen Atmosphären und energiegeladenem Phonk.
-        Eine Sammlung verschiedener Sounds, die den YFRKD-Stil
-        weiterentwickeln soll.
-      </p>
-      <span class="status">IN DEVELOPMENT</span>
-    </div>
-
-    <div class="grid" style="margin-top:22px">
+  <div class="page-inner">
+    <div class="eyebrow">BEYOND THE MUSIC</div>
+    <h2 data-en="Projects & Universe" data-de="Projekte & Universum">Projects & Universe</h2>
+    <p style="max-width:650px;margin-bottom:25px" data-en="YFRKD is more than music. It is an evolving creative universe with different ideas, sounds and visual concepts." data-de="YFRKD ist mehr als Musik. Es ist ein wachsendes kreatives Universum mit verschiedenen Ideen, Sounds und visuellen Konzepten.">YFRKD is more than music. It is an evolving creative universe with different ideas, sounds and visual concepts.</p>
+    <div class="grid">
       <div class="card">
-        <span class="card-tag">ARTIST IDENTITY</span>
-        <h3>YFRKD MUSIC</h3>
-        <p>
-          Eine eigene musikalische Identität mit Wiedererkennungswert,
-          visueller Handschrift und einem unverwechselbaren Sound.
-        </p>
+        <div class="eyebrow">01 / MUSIC PROJECT</div>
+        <h3>Nightdrive Tape</h3>
+        <p data-en="A collection of night-drive sounds, dark atmospheres and driving rhythms. More details coming soon." data-de="Eine Sammlung aus Nightdrive-Sounds, dunklen Atmosphären und treibenden Rhythmen. Weitere Details folgen.">A collection of night-drive sounds, dark atmospheres and driving rhythms. More details coming soon.</p>
       </div>
-
       <div class="card">
-        <span class="card-tag">CREATIVE VISION</span>
-        <h3>THE NEXT CHAPTER</h3>
-        <p>
-          Neue Musik, neue Ideen und neue Möglichkeiten.
-          Die Reise geht weiter – Schritt für Schritt.
-        </p>
+        <div class="eyebrow">02 / CREATIVE WORLD</div>
+        <h3>YFRKD Universe</h3>
+        <p data-en="A growing identity connecting music, artwork, digital experiences and community." data-de="Eine wachsende Identität, die Musik, Artwork, digitale Erlebnisse und Community verbindet.">A growing identity connecting music, artwork, digital experiences and community.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">03 / COMMUNITY</div>
+        <h3>Music for Lifestyle</h3>
+        <p data-en="YFRKD is listed as an artist with Music for Lifestyle Germany." data-de="YFRKD ist als Künstler bei Music for Lifestyle Germany eingetragen.">YFRKD is listed as an artist with Music for Lifestyle Germany.</p>
+        <a class="btn secondary" style="margin-top:18px" href="https://musicforlifestyle.de/kuenstler.html" target="_blank" rel="noopener">MFL WEBSITE ↗</a>
       </div>
     </div>
   </div>
@@ -859,153 +700,176 @@ p {
 
 <!-- NEWS -->
 <section class="page" id="news">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">LATEST UPDATES</div>
-      <h2>YFRKD <span class="purple">NEWS</span></h2>
-      <p>
-        Neuigkeiten, musikalische Entwicklungen und kommende Projekte.
-      </p>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <span class="card-tag">MUSIC</span>
-        <h3>NEW SOUNDS. NEW IDEAS.</h3>
-        <p>
-          YFRKD arbeitet kontinuierlich an neuen Sounds und musikalischen
-          Ideen. Weitere Updates folgen hier.
-        </p>
-        <span class="status">UPDATES COMING SOON</span>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">NEXT PROJECT</span>
-        <h3>NIGHTDRIVE TAPE VOL. 1</h3>
-        <p>
-          Das nächste größere Nightdrive-Projekt befindet sich
-          in der Entwicklung.
-        </p>
-        <span class="status">IN DEVELOPMENT</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section class="page" id="gallery">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">VISUAL WORLD</div>
-      <h2>THE <span class="purple">GALLERY</span></h2>
-      <p>
-        Einblicke in die visuelle Welt von YFRKD.
-        Artwork, Musik und die Ästhetik hinter dem Projekt.
-      </p>
-    </div>
-
-    <div class="grid">
-      <div class="gallery-placeholder">
-        YFRKD ARTWORK<br><br>
-        IMAGE COMING SOON
-      </div>
-      <div class="gallery-placeholder">
-        NIGHTDRIVE VISUALS<br><br>
-        IMAGE COMING SOON
-      </div>
-      <div class="gallery-placeholder">
-        MUSIC COVERS<br><br>
-        IMAGE COMING SOON
-      </div>
-      <div class="gallery-placeholder">
-        BEHIND THE ARTIST<br><br>
-        IMAGE COMING SOON
-      </div>
+  <div class="page-inner">
+    <div class="eyebrow">LATEST UPDATES</div>
+    <h2 data-en="News & Updates" data-de="News & Updates">News & Updates</h2>
+    <div class="card">
+      <div class="eyebrow">YFRKD / OFFICIAL</div>
+      <h3 data-en="The journey continues" data-de="Die Reise geht weiter">The journey continues</h3>
+      <p data-en="New music, new visuals and new ideas are in development. Follow the official channels for announcements and release updates." data-de="Neue Musik, neue Visuals und neue Ideen entstehen. Folge den offiziellen Kanälen für Ankündigungen und Release-Updates.">New music, new visuals and new ideas are in development. Follow the official channels for announcements and release updates.</p>
+      <a class="btn secondary" style="margin-top:18px" href="https://www.instagram.com/yfrkd.music/" target="_blank" rel="noopener">FOLLOW UPDATES ↗</a>
     </div>
   </div>
 </section>
 
 <!-- PRESS KIT -->
 <section class="page" id="press">
-  <div class="container">
+  <div class="page-inner">
     <div class="section-heading">
-      <div class="eyebrow">ARTIST INFORMATION</div>
-      <h2>PRESS <span class="purple">KIT</span></h2>
-      <p>
-        Die wichtigsten Informationen über den Künstler YFRKD
-        auf einen Blick.
-      </p>
+      <div>
+        <div class="eyebrow">MEDIA & INFORMATION</div>
+        <h2>Press Kit</h2>
+        <p data-en="Official artist information for media, partners and collaborations." data-de="Offizielle Künstlerinformationen für Medien, Partner und Kooperationen.">Official artist information for media, partners and collaborations.</p>
+      </div>
+      <a class="btn" href="mailto:yfrkd.music@gmail.com">CONTACT ↗</a>
     </div>
+    <div class="grid">
+      <div class="card">
+        <div class="eyebrow">ARTIST PROFILE</div>
+        <h2 style="font-size:34px">YFRKD</h2>
+        <p data-en="Independent Artist & Songwriter based in Germany. Focused on Phonk, Electronic music and atmospheric sound design." data-de="Unabhängiger Künstler und Songwriter aus Deutschland. Fokus auf Phonk, elektronische Musik und atmosphärisches Sounddesign.">Independent Artist & Songwriter based in Germany. Focused on Phonk, Electronic music and atmospheric sound design.</p>
+        <div style="margin-top:22px">
+          <div class="fact"><span>Artist Name</span><span>YFRKD</span></div>
+          <div class="fact"><span>Occupation</span><span>Artist / Songwriter</span></div>
+          <div class="fact"><span>Location</span><span>Germany</span></div>
+          <div class="fact"><span>Genres</span><span>Phonk / Electronic</span></div>
+          <div class="fact"><span>Label / Network</span><span>Independent · MFL</span></div>
+          <div class="fact"><span>Contact</span><span>yfrkd.music@gmail.com</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">MEDIA REQUESTS</div>
+        <h3 data-en="Press & Collaborations" data-de="Presse & Kooperationen">Press & Collaborations</h3>
+        <p data-en="For interviews, collaborations, bookings, press inquiries or other professional requests, get in touch by email." data-de="Für Interviews, Kooperationen, Bookings, Presseanfragen oder andere geschäftliche Anliegen erreichst du mich per E-Mail.">For interviews, collaborations, bookings, press inquiries or other professional requests, get in touch by email.</p>
+        <a class="btn" style="margin-top:22px" href="mailto:yfrkd.music@gmail.com">SEND AN EMAIL ↗</a>
+        <p style="font-size:11px;margin-top:18px" data-en="Official artist website · YFRKD" data-de="Offizielle Künstlerwebsite · YFRKD">Official artist website · YFRKD</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- COUNTDOWN -->
+<section class="page" id="countdown">
+  <div class="page-inner" style="text-align:center;padding-top:8vh">
+    <div class="eyebrow">NEXT CHAPTER</div>
+    <h2 data-en="Something is coming." data-de="Etwas kommt.">Something is coming.</h2>
+    <p data-en="The next YFRKD release is in progress. Stay tuned." data-de="Der nächste YFRKD-Release ist in Arbeit. Bleib gespannt.">The next YFRKD release is in progress. Stay tuned.</p>
+    <div class="card" style="max-width:550px;margin:35px auto">
+      <div style="font:600 clamp(28px,6vw,52px) 'Space Grotesk';letter-spacing:5px;color:#eeeaf4">YFRKD<span class="accent">.</span></div>
+      <div class="eyebrow" style="margin-top:13px">COMING SOON</div>
+    </div>
+    <button class="btn" onclick="showPage('music')" data-en="EXPLORE MUSIC ↗" data-de="MUSIK ENTDECKEN ↗">EXPLORE MUSIC ↗</button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="gallery">
+  <div class="page-inner">
+    <div class="eyebrow">VISUAL IDENTITY</div>
+    <h2 data-en="Gallery" data-de="Galerie">Gallery</h2>
+    <p style="margin-bottom:24px" data-en="Artwork, visuals and moments from the YFRKD universe." data-de="Artwork, Visuals und Momente aus dem YFRKD-Universum.">Artwork, visuals and moments from the YFRKD universe.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/gallery-1.jpg" alt="YFRKD artwork" onerror="this.remove()"><span>YFRKD / VISUAL 01</span></div>
+      <div class="gallery-item"><img src="images/gallery-2.jpg" alt="YFRKD artwork" onerror="this.remove()"><span>NIGHTDRIVE</span></div>
+      <div class="gallery-item"><img src="images/gallery-3.jpg" alt="YFRKD artwork" onerror="this.remove()"><span>ARTWORK</span></div>
+      <div class="gallery-item"><img src="images/gallery-4.jpg" alt="YFRKD artwork" onerror="this.remove()"><span>THE SOUND</span></div>
+      <div class="gallery-item"><img src="images/gallery-5.jpg" alt="YFRKD artwork" onerror="this.remove()"><span>VISUAL 05</span></div>
+      <div class="gallery-item"><img src="images/gallery-6.jpg" alt="YFRKD artwork" onerror="this.remove()"><span>YFRKD UNIVERSE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIALS -->
+<section class="page" id="socials">
+  <div class="page-inner">
+    <div class="eyebrow">CONNECT WITH YFRKD</div>
+    <h2 data-en="Official Channels" data-de="Offizielle Kanäle">Official Channels</h2>
     <div class="card">
-      <div class="info-line">
-        <span>Artist Name</span>
-        <span>YFRKD</span>
-      </div>
-      <div class="info-line">
-        <span>Real Name</span>
-        <span>Not published</span>
-      </div>
-      <div class="info-line">
-        <span>Born</span>
-        <span>15 October 2001</span>
-      </div>
-      <div class="info-line">
-        <span>Origin</span>
-        <span>Dortmund, Germany</span>
-      </div>
-      <div class="info-line">
-        <span>Occupation</span>
-        <span>Phonk Artist · Songwriter</span>
-      </div>
-      <div class="info-line">
-        <span>Genres</span>
-        <span>Phonk · Russian Drift Phonk · Nightdrive</span>
-      </div>
-      <div class="info-line">
-        <span>Artist Network</span>
-        <span>Music For Lifestyle (MFL)</span>
-      </div>
+      <a class="social-link" href="https://on.soundcloud.com/QiqeuRt7Ylx8NGRGUp" target="_blank" rel="noopener"><span>SoundCloud</span><span>LISTEN ↗</span></a>
+      <a class="social-link" href="https://www.instagram.com/yfrkd.music/" target="_blank" rel="noopener"><span>Instagram</span><span>FOLLOW ↗</span></a>
+      <a class="social-link" href="https://www.tiktok.com/@.yfrkd" target="_blank" rel="noopener"><span>TikTok</span><span>FOLLOW ↗</span></a>
+      <a class="social-link" href="https://wa.me/4915567807123" target="_blank" rel="noopener"><span>WhatsApp</span><span>MESSAGE ↗</span></a>
+      <a class="social-link" href="https://musicforlifestyle.de/kuenstler.html" target="_blank" rel="noopener"><span>Music for Lifestyle Germany</span><span>VISIT ↗</span></a>
     </div>
+  </div>
+</section>
 
-    <div class="actions">
-      <a class="btn outline" target="_blank"
-         href="https://musicforlifestyle.de/kuenstler.html">
-        MUSIC FOR LIFESTYLE
-      </a>
+<!-- GUESTBOOK -->
+<section class="page" id="guestbook">
+  <div class="page-inner">
+    <div class="eyebrow">COMMUNITY</div>
+    <h2 data-en="Guestbook" data-de="Gästebuch">Guestbook</h2>
+    <p style="margin-bottom:22px" data-en="Leave a message for the YFRKD universe." data-de="Hinterlasse eine Nachricht im YFRKD-Universum.">Leave a message for the YFRKD universe.</p>
+    <div class="grid">
+      <div class="card">
+        <form id="guestForm">
+          <label for="guestName" data-en="YOUR NAME" data-de="DEIN NAME">YOUR NAME</label>
+          <input id="guestName" maxlength="35" required placeholder="Name">
+          <label for="guestMessage" data-en="YOUR MESSAGE" data-de="DEINE NACHRICHT">YOUR MESSAGE</label>
+          <textarea id="guestMessage" maxlength="250" required placeholder="..."></textarea>
+          <button class="btn" type="submit" data-en="POST MESSAGE" data-de="NACHRICHT SENDEN">POST MESSAGE</button>
+        </form>
+        <p style="font-size:10px;margin-top:15px" data-en="Messages are stored locally in this browser on this device." data-de="Nachrichten werden lokal in diesem Browser auf diesem Gerät gespeichert.">Messages are stored locally in this browser on this device.</p>
+      </div>
+      <div class="card">
+        <h3 data-en="Community messages" data-de="Nachrichten aus der Community">Community messages</h3>
+        <div id="guestEntries"><p data-en="Be the first to leave a message." data-de="Hinterlasse die erste Nachricht.">Be the first to leave a message.</p></div>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="page" id="faq">
+  <div class="page-inner">
+    <div class="eyebrow">GOOD TO KNOW</div>
+    <h2>FAQ</h2>
+    <details class="faq-item">
+      <summary data-en="Who is YFRKD?" data-de="Wer ist YFRKD?">Who is YFRKD?</summary>
+      <p data-en="YFRKD is an independent artist and songwriter from Germany." data-de="YFRKD ist ein unabhängiger Künstler und Songwriter aus Deutschland.">YFRKD is an independent artist and songwriter from Germany.</p>
+    </details>
+    <details class="faq-item">
+      <summary data-en="Where can I listen to the music?" data-de="Wo kann ich die Musik hören?">Where can I listen to the music?</summary>
+      <p data-en="You can find YFRKD on SoundCloud. New platforms and releases will be announced through the official channels." data-de="Du findest YFRKD auf SoundCloud. Neue Plattformen und Releases werden über die offiziellen Kanäle angekündigt.">You can find YFRKD on SoundCloud. New platforms and releases will be announced through the official channels.</p>
+    </details>
+    <details class="faq-item">
+      <summary data-en="Can I collaborate with YFRKD?" data-de="Kann ich mit YFRKD zusammenarbeiten?">Can I collaborate with YFRKD?</summary>
+      <p data-en="Yes. For collaborations and professional inquiries, send an email." data-de="Ja. Für Kooperationen und geschäftliche Anfragen kannst du eine E-Mail senden.">Yes. For collaborations and professional inquiries, send an email.</p>
+    </details>
+    <details class="faq-item">
+      <summary data-en="How can I contact YFRKD?" data-de="Wie kann ich YFRKD kontaktieren?">How can I contact YFRKD?</summary>
+      <p>yfrkd.music@gmail.com</p>
+    </details>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="page" id="contact">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">GET IN TOUCH</div>
-      <h2>CONTACT <span class="purple">YFRKD</span></h2>
-      <p>
-        Für musikalische Anfragen, Kooperationen und andere
-        Nachrichten kannst du mich über meine Social-Media-Kanäle erreichen.
-      </p>
-    </div>
-
-    <div class="contact-box">
-      <div class="eyebrow">LET'S CONNECT</div>
-      <h2>LET'S BUILD <span class="purple">SOMETHING.</span></h2>
-      <p>
-        Follow the journey. Discover the music.
-        Be part of the next chapter.
-      </p>
-
-      <div class="actions" style="justify-content:center">
-        <a class="btn" target="_blank"
-           href="https://www.instagram.com/yfrkd.music/">
-          INSTAGRAM
-        </a>
-        <a class="btn outline" target="_blank"
-           href="https://soundcloud.com/search?q=YFRKD">
-          SOUNDCLOUD
-        </a>
+  <div class="page-inner">
+    <div class="eyebrow">GET IN TOUCH</div>
+    <h2 data-en="Contact" data-de="Kontakt">Contact</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 data-en="Let's connect." data-de="Lass uns in Kontakt treten.">Let's connect.</h3>
+        <p data-en="For questions, collaborations, press inquiries or support, feel free to send a message." data-de="Bei Fragen, Kooperationen, Presseanfragen oder Support kannst du mir gerne schreiben.">For questions, collaborations, press inquiries or support, feel free to send a message.</p>
+        <a class="social-link" href="mailto:yfrkd.music@gmail.com"><span>Email</span><span>yfrkd.music@gmail.com ↗</span></a>
+        <a class="social-link" href="https://wa.me/4915567807123" target="_blank" rel="noopener"><span>WhatsApp</span><span>MESSAGE ↗</span></a>
+      </div>
+      <div class="card">
+        <h3 data-en="Send a message" data-de="Nachricht senden">Send a message</h3>
+        <form action="https://formsubmit.co/yfrkd.music@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New message from YFRKD website">
+          <input type="hidden" name="_captcha" value="true">
+          <input type="hidden" name="_template" value="table">
+          <label for="contactName" data-en="NAME" data-de="NAME">NAME</label>
+          <input id="contactName" type="text" name="name" required placeholder="Your name">
+          <label for="contactEmail" data-en="EMAIL" data-de="E-MAIL">EMAIL</label>
+          <input id="contactEmail" type="email" name="email" required placeholder="Your email">
+          <label for="contactMessage" data-en="MESSAGE" data-de="NACHRICHT">MESSAGE</label>
+          <textarea id="contactMessage" name="message" required placeholder="Your message..."></textarea>
+          <button class="btn" type="submit" data-en="SEND MESSAGE ↗" data-de="NACHRICHT SENDEN ↗">SEND MESSAGE ↗</button>
+        </form>
+        <p style="font-size:10px;margin-top:12px" data-en="The first submission may require email activation through FormSubmit." data-de="Beim ersten Absenden kann eine E-Mail-Bestätigung von FormSubmit erforderlich sein.">The first submission may require email activation through FormSubmit.</p>
       </div>
     </div>
   </div>
@@ -1013,54 +877,240 @@ p {
 
 </main>
 
-<footer class="footer">
-  <div class="footer-brand">YFRKD — OFFICIAL</div>
-  <small>© <span id="year"></span> YFRKD. All rights reserved.</small>
-  <small>DREAM BIG. STAY REAL.</small>
+<footer>
+  <div>© <span id="year"></span> YFRKD. <span>DREAM BIG. STAY REAL.</span></div>
+  <div>OFFICIAL WEBSITE</div>
 </footer>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings">
+  <div class="settings-head">
+    <h3 data-en="Appearance" data-de="Darstellung">Appearance</h3>
+    <button class="close-settings" onclick="toggleSettings()">×</button>
+  </div>
+
+  <label class="settings-label" for="backgroundSelect" data-en="Background style" data-de="Hintergrund">Background style</label>
+  <select id="backgroundSelect" onchange="changeBackground(this.value)">
+    <option value="default">Deep Black</option>
+    <option value="violet">Violet Night</option>
+    <option value="midnight">Midnight Blue</option>
+    <option value="red">Dark Red</option>
+    <option value="image">YFRKD Background Image</option>
+  </select>
+
+  <label class="settings-label" for="seasonSelect" data-en="Seasonal effects" data-de="Saisonale Effekte">Seasonal effects</label>
+  <select id="seasonSelect" onchange="setSeason(this.value)">
+    <option value="off">Off</option>
+    <option value="spring">Spring — Flowers</option>
+    <option value="summer">Summer — Light</option>
+    <option value="autumn">Autumn — Leaves</option>
+    <option value="winter">Winter — Snow</option>
+    <option value="fireworks">Fireworks</option>
+  </select>
+
+  <p style="font-size:10px;margin-top:10px" data-en="Choose the look and atmosphere of your website." data-de="Wähle das Aussehen und die Atmosphäre deiner Website.">Choose the look and atmosphere of your website.</p>
+</div>
 
 <script>
-const pageNames = [
-  "home", "music", "about", "projects",
-  "news", "gallery", "press", "contact"
+const pages = [
+  "home","music","about","projects","news","press",
+  "countdown","gallery","socials","guestbook","faq","contact"
 ];
 
-function showPage(pageName) {
-  if (!pageNames.includes(pageName)) return;
+function showPage(id) {
+  if (!pages.includes(id)) return;
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
 
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === id);
   });
 
-  document.getElementById(pageName).classList.add("active");
+  document.querySelector("main").scrollTop = 0;
+  document.getElementById("settings").classList.remove("open");
+}
 
-  document.querySelectorAll(".nav button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.page === pageName
-    );
+function enterSite() {
+  document.getElementById("intro").classList.add("hide");
+  document.getElementById("site").classList.add("ready");
+}
+
+window.addEventListener("load", () => {
+  document.getElementById("year").textContent = new Date().getFullYear();
+  setTimeout(enterSite, 2800);
+  loadGuestbook();
+});
+
+function toggleSettings() {
+  document.getElementById("settings").classList.toggle("open");
+}
+
+let language = "en";
+function toggleLanguage() {
+  language = language === "en" ? "de" : "en";
+  document.documentElement.lang = language;
+  document.getElementById("langBtn").textContent = language === "en" ? "DE" : "EN";
+
+  document.querySelectorAll("[data-en][data-de]").forEach(element => {
+    element.textContent = element.dataset[language];
   });
+}
 
-  document.getElementById("navigation").classList.remove("open");
+/* BACKGROUND OPTIONS */
+function changeBackground(style) {
+  const body = document.body;
+  body.style.background = "";
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+  if (style === "default") {
+    body.style.background = "radial-gradient(ellipse at 75% 15%, rgba(120,76,170,.10), transparent 38%), radial-gradient(ellipse at 10% 85%, rgba(91,56,128,.08), transparent 35%), #08070b";
+  } else if (style === "violet") {
+    body.style.background = "radial-gradient(ellipse at 50% 20%, #28183a, #09070e 70%)";
+  } else if (style === "midnight") {
+    body.style.background = "radial-gradient(ellipse at 70% 20%, #152239, #080a11 70%)";
+  } else if (style === "red") {
+    body.style.background = "radial-gradient(ellipse at 70% 20%, #35151c, #0b080b 70%)";
+  } else if (style === "image") {
+    body.style.background = "linear-gradient(rgba(8,7,11,.72),rgba(8,7,11,.88)), url('images/yfrkd-background.jpg') center/cover fixed";
+  }
+}
+
+/* SEASONAL PARTICLES */
+const canvas = document.getElementById("seasonCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+let season = "off";
+let animationFrame;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth * devicePixelRatio;
+  canvas.height = window.innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function setSeason(value) {
+  season = value;
+  particles = [];
+  const count = value === "off" ? 0 : value === "fireworks" ? 65 : 45;
+
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: Math.random() * 3 + 1,
+      speed: Math.random() * 1.2 + .3,
+      drift: (Math.random() - .5) * 1.2,
+      alpha: Math.random() * .5 + .2,
+      angle: Math.random() * 6.28
+    });
+  }
+  if (!animationFrame) animateSeason();
+}
+
+function animateSeason() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  if (season !== "off") {
+    particles.forEach(p => {
+      p.y += p.speed;
+      p.x += p.drift;
+      p.angle += .01;
+
+      if (p.y > window.innerHeight + 10) {
+        p.y = -10;
+        p.x = Math.random() * window.innerWidth;
+      }
+      if (p.x > window.innerWidth + 10) p.x = -10;
+      if (p.x < -10) p.x = window.innerWidth + 10;
+
+      ctx.globalAlpha = p.alpha;
+
+      if (season === "winter") {
+        ctx.fillStyle = "#eeeaff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (season === "spring") {
+        ctx.fillStyle = "#e7b6e8";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * .8, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (season === "summer") {
+        ctx.fillStyle = "#d9c5ff";
+        ctx.fillRect(p.x, p.y, 2, 2);
+      } else if (season === "autumn") {
+        ctx.fillStyle = "#b98b68";
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
+        ctx.restore();
+      } else if (season === "fireworks") {
+        ctx.fillStyle = "#c6a2ff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+  }
+
+  ctx.globalAlpha = 1;
+  animationFrame = requestAnimationFrame(animateSeason);
+}
+
+/* LOCAL GUESTBOOK */
+function loadGuestbook() {
+  const entries = JSON.parse(localStorage.getItem("yfrkd_guestbook") || "[]");
+  const container = document.getElementById("guestEntries");
+
+  if (!entries.length) return;
+
+  container.innerHTML = "";
+  entries.slice().reverse().forEach(entry => {
+    const item = document.createElement("div");
+    item.className = "guest-entry";
+
+    const name = document.createElement("strong");
+    name.textContent = entry.name;
+
+    const message = document.createElement("p");
+    message.textContent = entry.message;
+
+    item.appendChild(name);
+    item.appendChild(message);
+    container.appendChild(item);
   });
-
-  history.replaceState(null, "", "#" + pageName);
 }
 
-function toggleMenu() {
-  document.getElementById("navigation").classList.toggle("open");
-}
+document.getElementById("guestForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
-document.getElementById("year").textContent = new Date().getFullYear();
+  const name = document.getElementById("guestName").value.trim();
+  const message = document.getElementById("guestMessage").value.trim();
+  if (!name || !message) return;
 
-const initialPage = window.location.hash.replace("#", "");
-if (pageNames.includes(initialPage)) {
-  showPage(initialPage);
-}
+  const entries = JSON.parse(localStorage.getItem("yfrkd_guestbook") || "[]");
+  entries.push({ name, message, date: new Date().toISOString() });
+  localStorage.setItem("yfrkd_guestbook", JSON.stringify(entries.slice(-40)));
+
+  this.reset();
+  loadGuestbook();
+});
+
+/* CLOSE SETTINGS WHEN CLICKING OUTSIDE */
+document.addEventListener("click", function(event) {
+  const settings = document.getElementById("settings");
+  const settingsButton = event.target.closest(".header-tools button");
+
+  if (!settings.contains(event.target) &&
+      !settingsButton &&
+      settings.classList.contains("open")) {
+    settings.classList.remove("open");
+  }
+});
 </script>
 
 </body>
