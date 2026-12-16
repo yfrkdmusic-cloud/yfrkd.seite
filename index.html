@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#08060d">
 <meta name="description" content="YFRKD – Official Artist Website">
 <title>YFRKD | Official Website</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -21,61 +22,148 @@
  --line:rgba(183,122,255,.25);
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+html,body{
+ margin:0;min-height:100%;background:var(--bg);
+ color:var(--text);font-family:'DM Sans',sans-serif
+}
 body{
  background:
- radial-gradient(ellipse at 15% 15%,rgba(113,35,190,.19),transparent 40%),
- radial-gradient(ellipse at 85% 75%,rgba(100,30,180,.15),transparent 42%),
+ radial-gradient(ellipse at 15% 15%,rgba(113,35,190,.22),transparent 40%),
+ radial-gradient(ellipse at 85% 75%,rgba(100,30,180,.18),transparent 42%),
  linear-gradient(135deg,#08060d,#100819 50%,#08060d);
  background-attachment:fixed;
  overflow-x:hidden
 }
+body:before{
+ content:"";position:fixed;inset:-30%;
+ z-index:-1;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 30% 40%,rgba(135,45,230,.12),transparent 35%),
+ radial-gradient(ellipse at 70% 65%,rgba(95,35,180,.12),transparent 38%);
+ animation:backgroundFlow 18s ease-in-out infinite alternate
+}
 h1,h2,h3,.brand,.nav button,.btn{font-family:'Space Grotesk',sans-serif}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{
+ outline:2px solid #d5adff;outline-offset:4px
+}
+@keyframes backgroundFlow{
+ from{transform:translate(-3%,-2%) rotate(-3deg) scale(1)}
+ to{transform:translate(3%,2%) rotate(4deg) scale(1.12)}
+}
 
-/* INTRO ANIMATION */
+/* INTRO */
 #intro{
  position:fixed;inset:0;z-index:9999;
  display:flex;align-items:center;justify-content:center;
  overflow:hidden;background:#050309;
- transition:opacity 1s ease,visibility 1s ease
+ transition:opacity 1.2s ease,visibility 1.2s ease
 }
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
 .intro-glow{
- position:absolute;width:min(75vw,650px);height:min(75vw,650px);
+ position:absolute;width:min(85vw,720px);height:min(85vw,720px);
  border-radius:50%;
- background:radial-gradient(circle,rgba(151,65,255,.38),rgba(100,30,180,.12) 45%,transparent 70%);
+ background:radial-gradient(circle,rgba(170,85,255,.48),rgba(100,30,180,.15) 48%,transparent 72%);
  filter:blur(35px);
- animation:glowPulse 2.5s ease-in-out infinite alternate
+ animation:glowPulse 2.8s ease-in-out infinite alternate
 }
-.intro-content{position:relative;text-align:center;animation:introReveal 1.5s cubic-bezier(.16,1,.3,1) both}
+.intro-rays{
+ position:absolute;width:150vw;height:150vw;
+ background:repeating-conic-gradient(from 0deg,transparent 0deg 9deg,rgba(180,120,255,.055) 10deg 11deg,transparent 12deg 20deg);
+ animation:raysRotate 24s linear infinite;
+ mask-image:radial-gradient(circle,black,transparent 65%)
+}
+.intro-content{position:relative;text-align:center;animation:introReveal 1.7s cubic-bezier(.16,1,.3,1) both}
 .intro-content h1{
  margin:22px 0 8px;font-size:clamp(4rem,14vw,8rem);
  font-weight:700;letter-spacing:.12em;color:white;
- text-shadow:0 0 10px #b77aff,0 0 30px #a34dff,0 0 65px #812bff
+ text-shadow:0 0 10px #b77aff,0 0 30px #a34dff,0 0 65px #812bff,0 0 110px #812bff
 }
 .intro-content h1 span{color:var(--purple)}
 .intro-content p{
- color:#c7a6ef;font-size:.7rem;letter-spacing:.35em;
+ color:#d5b9ff;font-size:.7rem;letter-spacing:.35em;
  opacity:0;animation:subtitleReveal 1s ease 1.3s forwards
 }
 .intro-line{
  width:0;height:2px;margin:auto;
  background:linear-gradient(90deg,transparent,#bd83ff,transparent);
- box-shadow:0 0 15px #a34dff;
- animation:lineReveal 1s ease .5s forwards
+ box-shadow:0 0 15px #a34dff,0 0 30px #a34dff;
+ animation:lineReveal 1.2s ease .5s forwards
 }
 .intro-line.bottom{animation-delay:1s}
+.intro-flare{
+ position:absolute;left:50%;top:50%;width:4px;height:4px;
+ border-radius:50%;background:white;
+ box-shadow:0 0 20px 8px #b77aff,0 0 80px 30px #812bff;
+ animation:flare 2s ease-out .4s both
+}
 @keyframes introReveal{
- from{opacity:0;transform:scale(.7);filter:blur(15px)}
+ from{opacity:0;transform:scale(.55);filter:blur(22px)}
  to{opacity:1;transform:scale(1);filter:blur(0)}
 }
 @keyframes subtitleReveal{to{opacity:1}}
-@keyframes lineReveal{to{width:100%}}
-@keyframes glowPulse{
- from{transform:scale(.8);opacity:.5}
- to{transform:scale(1.15);opacity:1}
+@keyframes lineReveal{to{width:min(75vw,560px)}}
+@keyframes glowPulse{from{transform:scale(.8);opacity:.5}to{transform:scale(1.15);opacity:1}}
+@keyframes raysRotate{to{transform:rotate(360deg)}}
+@keyframes flare{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+ 35%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(35)}
+}
+
+/* NEW YEAR */
+#newYear{
+ position:fixed;inset:0;z-index:10000;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:24px;
+ background:radial-gradient(ellipse at center,rgba(43,13,76,.58),rgba(4,2,9,.84) 70%);
+ opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity 1s ease,visibility 1s ease;
+ overflow:hidden
+}
+#newYear.show{opacity:1;visibility:visible}
+.newyear-content{
+ position:relative;z-index:2;
+ animation:newYearEntrance 1.5s cubic-bezier(.16,1,.3,1) both
+}
+.newyear-small{
+ color:#e1caff;font-size:clamp(.7rem,2vw,1rem);
+ letter-spacing:.55em;font-weight:700;margin-bottom:18px;
+ text-shadow:0 0 18px #a34dff
+}
+.newyear-title{
+ margin:0;font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(3.2rem,12vw,9rem);
+ line-height:.9;font-weight:700;letter-spacing:-.065em;
+ color:white;
+ text-shadow:0 0 8px white,0 0 22px #c38cff,0 0 55px #a34dff,0 0 100px #812bff;
+ animation:newYearGlow 2s ease-in-out infinite alternate
+}
+.newyear-title span{display:block;color:#d9b8ff}
+.newyear-year{
+ margin-top:25px;font-size:clamp(2rem,6vw,4.5rem);
+ font-family:'Space Grotesk',sans-serif;font-weight:700;
+ letter-spacing:.18em;color:#c995ff;
+ text-shadow:0 0 25px #a34dff,0 0 55px #812bff
+}
+.newyear-caption{
+ margin-top:20px;color:#e5d6f5;letter-spacing:.25em;
+ font-size:.72rem
+}
+.newyear-close{
+ margin-top:30px;border:1px solid rgba(210,170,255,.55);
+ background:rgba(30,13,48,.65);color:#e9d8ff;
+ padding:10px 18px;border-radius:30px;font-size:.75rem;
+ opacity:.8
+}
+@keyframes newYearEntrance{
+ from{opacity:0;transform:translateY(35px) scale(.8);filter:blur(15px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes newYearGlow{
+ from{filter:brightness(.9);transform:scale(1)}
+ to{filter:brightness(1.25);transform:scale(1.025)}
 }
 
 /* HEADER */
@@ -107,11 +195,17 @@ header{
 }
 .nav button:hover,.nav button.active{color:var(--purple)}
 .nav button.active:after,.nav button:hover:after{right:0}
-.tools{display:flex;gap:8px}
+.tools{display:flex;gap:7px;align-items:center}
 .tool{
  border:1px solid var(--line);border-radius:9px;
- padding:9px 11px;color:var(--purple);
- background:#160e20;font-size:.78rem;font-weight:700
+ padding:9px 10px;color:var(--purple);
+ background:#160e20;font-size:.72rem;font-weight:700;
+ white-space:nowrap;transition:.2s
+}
+.tool:hover{background:#28143b;border-color:var(--purple)}
+.tool.sound-on{
+ color:#fff;background:#4b2180;
+ box-shadow:0 0 18px rgba(183,122,255,.28)
 }
 
 /* GENERAL LAYOUT */
@@ -119,11 +213,11 @@ main{
  width:min(1150px,92%);min-height:calc(100vh - 145px);
  margin:auto;display:flex;align-items:center;padding:35px 0
 }
-.page{display:none;width:100%;animation:appear .35s ease}
+.page{display:none;width:100%;animation:appear .45s ease}
 .page.active{display:block}
 @keyframes appear{
- from{opacity:0;transform:translateY(9px)}
- to{opacity:1;transform:translateY(0)}
+ from{opacity:0;transform:translateY(13px);filter:blur(3px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
 .eyebrow{
  color:var(--purple);font-size:.75rem;font-weight:700;
@@ -148,10 +242,10 @@ main{
  display:inline-flex;align-items:center;justify-content:center;
  border:1px solid var(--purple);border-radius:10px;
  padding:12px 18px;background:var(--purple);color:#10091a;
- font-size:.83rem;font-weight:700;transition:.2s
+ font-size:.83rem;font-weight:700;transition:.25s
 }
 .btn:hover{
- background:#d3b3ff;transform:translateY(-2px);
+ background:#d3b3ff;transform:translateY(-3px);
  box-shadow:0 0 24px rgba(183,122,255,.3)
 }
 .btn.ghost{color:var(--purple);background:rgba(15,9,22,.75)}
@@ -162,7 +256,12 @@ main{
  min-width:0;padding:23px;background:var(--panel);
  border:1px solid var(--line);border-radius:16px;
  box-shadow:0 0 30px rgba(130,65,200,.09);
- backdrop-filter:blur(12px)
+ backdrop-filter:blur(12px);transition:border-color .3s,transform .3s,box-shadow .3s
+}
+.card:hover{
+ border-color:rgba(183,122,255,.55);
+ box-shadow:0 12px 40px rgba(100,40,160,.13);
+ transform:translateY(-3px)
 }
 .card h3{margin:0 0 10px}
 .card p{color:var(--muted);font-size:.93rem;line-height:1.65;margin:0}
@@ -200,7 +299,7 @@ main{
  border:1px solid var(--line);border-radius:12px;
  background:var(--panel);transition:.2s
 }
-.social:hover{border-color:var(--purple)}
+.social:hover{border-color:var(--purple);transform:translateY(-2px)}
 .social b{
  display:grid;place-items:center;width:36px;height:36px;
  flex-shrink:0;border-radius:9px;color:var(--purple);
@@ -210,7 +309,7 @@ main{
 .social small{color:var(--muted);font-size:.72rem}
 .list{padding-left:18px;color:#d8cde3;line-height:2}
 
-/* SETTINGS & FOOTER */
+/* SETTINGS */
 footer{
  padding:17px;text-align:center;color:#998da7;font-size:.75rem;
  border-top:1px solid rgba(183,122,255,.16);background:rgba(5,3,8,.5)
@@ -218,16 +317,32 @@ footer{
 .settings{
  display:none;position:fixed;z-index:30;top:95px;right:15px;
  width:min(300px,calc(100vw - 30px));padding:20px;
- background:#140e1d;border:1px solid var(--line);border-radius:14px
+ background:#140e1d;border:1px solid var(--line);border-radius:14px;
+ box-shadow:0 15px 50px #0008
 }
-.settings.open{display:block}
+.settings.open{display:block;animation:appear .2s ease}
 .settings select{
  width:100%;padding:11px;background:#09060e;color:white;
  border:1px solid var(--line);border-radius:9px
 }
 .settings label{display:block;margin:12px 0 7px;color:var(--muted);font-size:.82rem}
 .close{float:right;background:none;border:0;color:white;font-size:1.3rem}
-#seasonCanvas{position:fixed;inset:0;z-index:15;width:100%;height:100%;pointer-events:none}
+.settings-note{font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:13px}
+
+/* PARTICLE CANVAS */
+#seasonCanvas{
+ position:fixed;inset:0;z-index:15;width:100%;height:100%;
+ pointer-events:none
+}
+#soundHint{
+ position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
+ z-index:40;background:rgba(22,12,34,.95);
+ border:1px solid var(--line);border-radius:30px;
+ color:#dfc7ff;padding:9px 15px;font-size:.72rem;
+ opacity:0;pointer-events:none;transition:opacity .4s;
+ white-space:nowrap
+}
+#soundHint.visible{opacity:1}
 
 @media(max-width:1050px){
  .head{flex-wrap:wrap;padding:10px 0;gap:8px}
@@ -243,10 +358,17 @@ footer{
  .facts{grid-template-columns:1fr}
  .socials{grid-template-columns:1fr 1fr}
  .card{padding:18px}
+ .head{width:94%}
+ .brand{font-size:1.35rem}
+ .tool{padding:8px 9px;font-size:.68rem}
 }
 @media(max-width:390px){
  .socials{grid-template-columns:1fr}
  .timer{gap:5px}
+ .newyear-title{font-size:clamp(3rem,15vw,4.5rem)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -255,7 +377,9 @@ footer{
 
 <!-- INTRO -->
 <div id="intro">
+ <div class="intro-rays"></div>
  <div class="intro-glow"></div>
+ <div class="intro-flare"></div>
  <div class="intro-content">
   <div class="intro-line"></div>
   <h1>YFRKD<span>.</span></h1>
@@ -264,7 +388,19 @@ footer{
  </div>
 </div>
 
+<!-- NEW YEAR OVERLAY -->
+<div id="newYear" aria-hidden="true">
+ <div class="newyear-content">
+  <div class="newyear-small">A NEW CHAPTER BEGINS</div>
+  <h2 class="newyear-title">HAPPY <span>NEW YEAR</span></h2>
+  <div class="newyear-year">2027</div>
+  <div class="newyear-caption">YFRKD · DREAM BIG. STAY REAL.</div>
+  <button class="newyear-close" onclick="closeNewYear()">CONTINUE TO WEBSITE</button>
+ </div>
+</div>
+
 <canvas id="seasonCanvas"></canvas>
+<div id="soundHint">Sound effects enabled · YFRKD</div>
 
 <header>
  <div class="head">
@@ -285,6 +421,7 @@ footer{
 
   <div class="tools">
    <button class="tool" onclick="toggleLanguage()" id="languageToggle">DE</button>
+   <button class="tool" onclick="toggleSound()" id="soundToggle" aria-pressed="false">♫ SOUND OFF</button>
    <button class="tool" onclick="toggleSettings()">✦ SEASON</button>
   </div>
  </div>
@@ -303,6 +440,7 @@ footer{
   <option value="fireworks">New Year — Fireworks</option>
   <option value="off">Off</option>
  </select>
+ <div class="settings-note">Seasonal effects change automatically with the calendar. Sound effects can be switched on or off in the header.</div>
 </aside>
 
 <main>
@@ -497,13 +635,13 @@ footer{
 </footer>
 
 <script>
-/* INTRO: show once whenever the page is loaded */
+/* INTRO */
 window.addEventListener('load',()=>{
  const intro=document.getElementById('intro');
  setTimeout(()=>{
   intro.classList.add('hide');
-  setTimeout(()=>intro.remove(),1100);
- },3800);
+  setTimeout(()=>intro.remove(),1300);
+ },3900);
 });
 
 /* NAVIGATION */
@@ -515,6 +653,7 @@ function showPage(name){
  navButtons.forEach(button=>button.classList.toggle('active',button.dataset.page===name));
  history.replaceState(null,'','#'+name);
  window.scrollTo({top:0,behavior:'smooth'});
+ playUI('tap');
 }
 navButtons.forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
 const initial=location.hash.replace('#','');
@@ -543,10 +682,14 @@ function toggleLanguage(){
  navButtons.forEach(button=>button.textContent=translations[lang][button.dataset.page]);
  document.querySelector('.hero-copy>p').textContent=translations[lang].hero;
  document.querySelector('#page-about>.intro').textContent=translations[lang].aboutintro;
+ playUI('tap');
 }
 
 /* SETTINGS */
-function toggleSettings(){document.getElementById('settings').classList.toggle('open')}
+function toggleSettings(){
+ document.getElementById('settings').classList.toggle('open');
+ playUI('tap');
+}
 
 /* COUNTDOWN */
 const target=new Date('2027-02-19T00:00:00+01:00').getTime();
@@ -572,23 +715,107 @@ countdown();
 setInterval(countdown,1000);
 document.getElementById('year').textContent=new Date().getFullYear();
 
+/* SOUND ENGINE — only starts after the visitor enables sound */
+let soundEnabled=false;
+let audioContext=null;
+let lastUISound=0;
+function getAudio(){
+ if(!audioContext){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return null;
+  audioContext=new AudioContextClass();
+ }
+ if(audioContext.state==='suspended')audioContext.resume();
+ return audioContext;
+}
+function tone(freq,start,duration,type='sine',volume=.04,endFreq=null){
+ const ac=getAudio();if(!ac)return;
+ const osc=ac.createOscillator(),gain=ac.createGain();
+ osc.type=type;
+ osc.frequency.setValueAtTime(Math.max(1,freq),ac.currentTime+start);
+ if(endFreq)osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),ac.currentTime+start+duration);
+ gain.gain.setValueAtTime(.0001,ac.currentTime+start);
+ gain.gain.exponentialRampToValueAtTime(volume,ac.currentTime+start+.025);
+ gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+start+duration);
+ osc.connect(gain);gain.connect(ac.destination);
+ osc.start(ac.currentTime+start);osc.stop(ac.currentTime+start+duration+.04);
+}
+function noiseBurst(start,duration,volume=.07,filterFreq=1800){
+ const ac=getAudio();if(!ac)return;
+ const length=Math.floor(ac.sampleRate*duration);
+ const buffer=ac.createBuffer(1,length,ac.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<length;i++){
+  const fade=1-i/length;
+  data[i]=(Math.random()*2-1)*fade*fade;
+ }
+ const source=ac.createBufferSource();
+ const filter=ac.createBiquadFilter();
+ const gain=ac.createGain();
+ source.buffer=buffer;filter.type='lowpass';filter.frequency.value=filterFreq;
+ gain.gain.setValueAtTime(volume,ac.currentTime+start);
+ gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+start+duration);
+ source.connect(filter);filter.connect(gain);gain.connect(ac.destination);
+ source.start(ac.currentTime+start);source.stop(ac.currentTime+start+duration);
+}
+function playUI(kind='tap'){
+ if(!soundEnabled)return;
+ const now=Date.now();if(now-lastUISound<75)return;lastUISound=now;
+ if(kind==='tap'){
+  tone(520,0,.07,'sine',.018,760);
+ }else if(kind==='intro'){
+  tone(90,0,1.4,'sawtooth',.045,420);
+  tone(220,.15,1.2,'sine',.035,880);
+  noiseBurst(.1,1.1,.035,2500);
+ }else if(kind==='firework'){
+  noiseBurst(0,.9,.085,2400);
+  tone(100,.02,.65,'sine',.055,38);
+  tone(680,.04,.45,'triangle',.018,180);
+ }else if(kind==='newyear'){
+  tone(392,0,.7,'sine',.045,523);
+  tone(523,.22,.8,'sine',.05,659);
+  tone(659,.45,1.1,'sine',.06,784);
+  noiseBurst(.65,1.1,.06,3000);
+ }
+}
+function toggleSound(){
+ soundEnabled=!soundEnabled;
+ const button=document.getElementById('soundToggle');
+ button.textContent=soundEnabled?'♫ SOUND ON':'♫ SOUND OFF';
+ button.classList.toggle('sound-on',soundEnabled);
+ button.setAttribute('aria-pressed',String(soundEnabled));
+ if(soundEnabled){
+  getAudio();
+  playUI('intro');
+  const hint=document.getElementById('soundHint');
+  hint.classList.add('visible');
+  setTimeout(()=>hint.classList.remove('visible'),2600);
+ }else{
+  if(audioContext&&audioContext.state==='running')audioContext.suspend();
+ }
+}
+
 /* SEASONAL EFFECTS */
 const canvas=document.getElementById('seasonCanvas');
 const ctx=canvas.getContext('2d');
-let W,H,dpr,particles=[],rockets=[],mode='auto',season='winter',lastBurst=0;
+let W=0,H=0,dpr=1;
+let particles=[],rockets=[];
+let mode='auto',season='winter';
+let lastBurst=0,lastFireworkSound=0;
+let newYearShown=false;
 
 function resize(){
- dpr=Math.min(devicePixelRatio||1,2);
- W=innerWidth;H=innerHeight;
+ dpr=Math.min(window.devicePixelRatio||1,2);
+ W=window.innerWidth;H=window.innerHeight;
  canvas.width=W*dpr;canvas.height=H*dpr;
  canvas.style.width=W+'px';canvas.style.height=H+'px';
  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-addEventListener('resize',resize);
+window.addEventListener('resize',resize);
 resize();
 
 function calendarSeason(){
- const month=new Date().getMonth(),day=new Date().getDate();
+ const now=new Date(),month=now.getMonth(),day=now.getDate();
  if((month===11&&day===31)||(month===0&&day===1))return 'fireworks';
  if(month>=2&&month<=4)return 'spring';
  if(month>=5&&month<=7)return 'summer';
@@ -599,80 +826,225 @@ function chooseSeason(value){
  mode=value;
  season=value==='auto'?calendarSeason():value;
  particles=[];rockets=[];
+ document.getElementById('seasonChoice').value=value;
+ playUI('tap');
 }
 chooseSeason('auto');
 
 function random(min,max){return Math.random()*(max-min)+min}
 
-function burst(x,y){
- const hue=random(265,295);
- for(let i=0;i<65;i++){
-  const angle=Math.PI*2*i/65,speed=random(1.1,4.2);
-  particles.push({
-   kind:'fire',x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
-   life:1,decay:random(.009,.018),size:random(1.3,3),hue
-  });
- }
-}
-
-function spawnParticle(){
- particles.push({
-  kind:season,x:random(0,W),y:-12,
-  vx:random(-.5,.5),vy:random(.5,1.8),
-  size:random(2,5),rot:random(0,6),spin:random(-.04,.04)
+/* FIREWORKS */
+function launchRocket(x=null,target=null){
+ rockets.push({
+  x:x===null?random(W*.12,W*.88):x,
+  y:H+10,
+  vx:random(-.8,.8),
+  vy:random(-11,-15),
+  target:target===null?random(H*.12,H*.52):target,
+  hue:random(265,300),
+  trail:[]
  });
 }
+function burst(x,y,hue=random(265,300),power=1){
+ const amount=Math.floor(95*power);
+ for(let i=0;i<amount;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.pow(Math.random(),.45)*random(2,7)*power;
+  particles.push({
+   kind:'fire',x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   gravity:random(.035,.075),
+   drag:random(.982,.993),
+   life:random(65,115),
+   maxLife:115,
+   size:random(1,2.8),
+   hue:hue+random(-13,13),
+   sparkle:Math.random()>.7
+  });
+ }
+ /* Bright central flash */
+ particles.push({kind:'flash',x,y,life:12,maxLife:12,size:random(15,25),hue});
+}
+function updateFireworks(time){
+ if(time-lastBurst>random(430,850)){
+  launchRocket();
+  if(Math.random()>.58)launchRocket(random(W*.15,W*.85),random(H*.15,H*.48));
+  lastBurst=time;
+ }
+ rockets.forEach((r,index)=>{
+  r.trail.push({x:r.x,y:r.y});
+  if(r.trail.length>9)r.trail.shift();
+  r.x+=r.vx;r.y+=r.vy;r.vy+=.075;
+  if(r.trail.length>1){
+   ctx.beginPath();
+   ctx.moveTo(r.trail[0].x,r.trail[0].y);
+   for(const t of r.trail)ctx.lineTo(t.x,t.y);
+   ctx.strokeStyle=`hsla(${r.hue},100%,80%,.55)`;
+   ctx.lineWidth=2;ctx.shadowBlur=12;ctx.shadowColor='#c18aff';ctx.stroke();ctx.shadowBlur=0;
+  }
+  ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,Math.PI*2);
+  ctx.fillStyle='#fff';ctx.shadowBlur=18;ctx.shadowColor='#d6aaff';ctx.fill();ctx.shadowBlur=0;
+  if(r.y<=r.target||r.vy>=0){
+   burst(r.x,r.y,r.hue,random(.8,1.3));
+   rockets.splice(index,1);
+   if(soundEnabled&&Date.now()-lastFireworkSound>1600){
+    playUI('firework');lastFireworkSound=Date.now();
+   }
+  }
+ });
+}
+function drawFireParticle(p){
+ p.x+=p.vx;p.y+=p.vy;
+ p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.life--;
+ const alpha=Math.max(0,p.life/p.maxLife);
+ if(p.kind==='flash'){
+  const a=p.life/p.maxLife;
+  const gradient=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size*(1-a*.4));
+  gradient.addColorStop(0,`hsla(${p.hue},100%,95%,${a*.9})`);
+  gradient.addColorStop(.25,`hsla(${p.hue},100%,75%,${a*.35})`);
+  gradient.addColorStop(1,'transparent');
+  ctx.fillStyle=gradient;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  return;
+ }
+ ctx.globalAlpha=alpha;
+ ctx.fillStyle=`hsl(${p.hue},100%,${p.sparkle?90:72}%)`;
+ ctx.shadowBlur=p.sparkle?13:7;
+ ctx.shadowColor=`hsl(${p.hue},100%,70%)`;
+ ctx.beginPath();ctx.arc(p.x,p.y,p.size*(.4+alpha*.6),0,Math.PI*2);ctx.fill();
+ ctx.shadowBlur=0;ctx.globalAlpha=1;
+}
 
+/* SEASONAL PARTICLES */
+function spawnSeasonParticle(){
+ const type=season;
+ const base={
+  kind:type,x:random(-20,W+20),y:-25,
+  vx:random(-.7,.7),vy:random(.8,2.2),
+  size:random(3,8),rot:random(0,Math.PI*2),
+  spin:random(-.035,.035),phase:random(0,Math.PI*2),
+  sway:random(.5,1.5),opacity:random(.4,.85)
+ };
+ particles.push(base);
+}
+function drawSeasonParticle(p,time){
+ p.phase+=.018*p.sway;
+ p.x+=p.vx+Math.sin(p.phase)*.55;
+ p.y+=p.vy;
+ p.rot+=p.spin;
+ ctx.save();
+ ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+ ctx.globalAlpha=p.opacity;
+ if(p.kind==='spring'){
+  /* Soft, detailed petals */
+  const colors=['#f5b5db','#ffd3e8','#dca4ff','#f4c4ef'];
+  ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
+  ctx.beginPath();ctx.ellipse(0,0,p.size*.55,p.size*1.25,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.4)';
+  ctx.beginPath();ctx.ellipse(-1,-2,p.size*.18,p.size*.5,0,0,Math.PI*2);ctx.fill();
+ }else if(p.kind==='autumn'){
+  const colors=['#d97932','#bd542b','#e6a14a','#a94b2c'];
+  ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
+  ctx.beginPath();
+  ctx.moveTo(0,-p.size*1.5);
+  ctx.quadraticCurveTo(p.size*1.8,-p.size*.4,0,p.size*1.5);
+  ctx.quadraticCurveTo(-p.size*1.8,-p.size*.4,0,-p.size*1.5);
+  ctx.fill();
+  ctx.strokeStyle='rgba(80,35,15,.55)';ctx.lineWidth=.7;
+  ctx.beginPath();ctx.moveTo(0,-p.size*1.2);ctx.lineTo(0,p.size*1.2);ctx.stroke();
+ }else if(p.kind==='winter'){
+  /* Soft snow with glow */
+  ctx.fillStyle='rgba(245,238,255,.9)';
+  ctx.shadowBlur=9;ctx.shadowColor='#d6b8ff';
+  ctx.beginPath();ctx.arc(0,0,p.size*.55,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+ }else if(p.kind==='summer'){
+  const gradient=ctx.createRadialGradient(0,0,0,0,0,p.size*2.7);
+  gradient.addColorStop(0,'rgba(215,175,255,.38)');
+  gradient.addColorStop(1,'rgba(150,90,255,0)');
+  ctx.fillStyle=gradient;
+  ctx.beginPath();ctx.arc(0,0,p.size*2.7,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore();ctx.globalAlpha=1;
+}
+
+/* ANIMATION LOOP */
+let frameCount=0;
 function animate(time){
  ctx.clearRect(0,0,W,H);
+ frameCount++;
 
  if(mode==='auto'){
   const current=calendarSeason();
   if(current!==season){season=current;particles=[];rockets=[]}
  }
-
  if(season==='fireworks'){
-  if(time-lastBurst>1100){
-   rockets.push({x:random(W*.18,W*.82),y:H+4,vy:random(-9,-12),target:random(H*.14,H*.48)});
-   lastBurst=time;
-  }
-  rockets.forEach((rocket,index)=>{
-   rocket.y+=rocket.vy;rocket.vy+=.035;
-   ctx.fillStyle='#d9b8ff';ctx.fillRect(rocket.x,rocket.y,2,5);
-   if(rocket.y<rocket.target||rocket.vy>=0){
-    burst(rocket.x,rocket.y);rockets.splice(index,1);
-   }
-  });
- }else if(season!=='off'&&Math.random()<.12)spawnParticle();
+  updateFireworks(time);
+ }else if(season!=='off'){
+  const chance=season==='summer'?.035:.12;
+  if(Math.random()<chance)spawnSeasonParticle();
+ }
 
- particles.forEach((p,index)=>{
-  if(p.kind==='fire'){
-   p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life-=p.decay;
-   ctx.globalAlpha=Math.max(0,p.life);
-   ctx.fillStyle=`hsl(${p.hue},95%,75%)`;
-   ctx.shadowBlur=10;ctx.shadowColor=ctx.fillStyle;
-   ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
-   ctx.shadowBlur=0;ctx.globalAlpha=1;
-   if(p.life<=0)particles.splice(index,1);
-   return;
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];
+  if(p.kind==='fire'||p.kind==='flash'){
+   drawFireParticle(p);
+   if(p.life<=0)particles.splice(i,1);
+  }else{
+   drawSeasonParticle(p,time);
+   if(p.y>H+35)particles.splice(i,1);
   }
-  p.x+=p.vx;p.y+=p.vy;p.rot+=p.spin;
-  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=.7;
-  if(p.kind==='spring'){
-   ctx.fillStyle='#f6b6dc';ctx.beginPath();ctx.ellipse(0,0,p.size,p.size*.55,0,0,Math.PI*2);ctx.fill();
-  }else if(p.kind==='autumn'){
-   ctx.fillStyle='#d98a45';ctx.beginPath();ctx.ellipse(0,0,p.size*1.3,p.size*.65,.6,0,Math.PI*2);ctx.fill();
-  }else if(p.kind==='winter'){
-   ctx.fillStyle='#eee4ff';ctx.beginPath();ctx.arc(0,0,p.size*.55,0,Math.PI*2);ctx.fill();
-  }else if(p.kind==='summer'){
-   ctx.fillStyle='rgba(190,145,255,.35)';ctx.beginPath();ctx.arc(0,0,p.size*2,0,Math.PI*2);ctx.fill();
-  }
-  ctx.restore();
-  if(p.y>H+20)particles.splice(index,1);
- });
+ }
+ if(particles.length>1300)particles.splice(0,particles.length-1300);
  requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);
+
+/* NEW YEAR AT LOCAL MIDNIGHT */
+const newYearOverlay=document.getElementById('newYear');
+function showNewYear(){
+ if(newYearShown)return;
+ newYearShown=true;
+ newYearOverlay.classList.add('show');
+ newYearOverlay.setAttribute('aria-hidden','false');
+ season='fireworks';
+ mode='fireworks';
+ particles=[];rockets=[];
+ lastBurst=0;
+ /* A quick volley at the beginning */
+ for(let i=0;i<4;i++){
+  setTimeout(()=>launchRocket(random(W*.15,W*.85),random(H*.12,H*.4)),i*260);
+ }
+ if(soundEnabled)playUI('newyear');
+ /* Keep the greeting visible for 24 seconds unless closed */
+ setTimeout(()=>{
+  if(newYearOverlay.classList.contains('show'))closeNewYear();
+ },24000);
+}
+function closeNewYear(){
+ newYearOverlay.classList.remove('show');
+ newYearOverlay.setAttribute('aria-hidden','true');
+}
+function checkNewYear(){
+ const now=new Date();
+ /* Local device time: January 1, 2027, just after midnight */
+ if(now.getFullYear()===2027&&now.getMonth()===0&&now.getDate()===1&&
+    now.getHours()===0&&now.getMinutes()===0&&now.getSeconds()<8){
+  showNewYear();
+ }
+}
+setInterval(checkNewYear,250);
+checkNewYear();
+
+/* Small UI sounds for buttons and links */
+document.addEventListener('click',event=>{
+ const target=event.target.closest('a,button');
+ if(!target)return;
+ if(target.id==='soundToggle'||target.id==='languageToggle')return;
+ if(target.closest('#newYear'))return;
+ playUI('tap');
+});
 </script>
 </body>
 </html>
