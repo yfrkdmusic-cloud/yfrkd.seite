@@ -977,88 +977,206 @@ function changeBackground(style) {
 }
 
 /* SEASONAL PARTICLES */
+
+/* UNIQUE SEASONAL ANIMATIONS */
 const canvas = document.getElementById("seasonCanvas");
 const ctx = canvas.getContext("2d");
+
 let particles = [];
 let season = "off";
 let animationFrame;
+let fireworksTimer = 0;
 
 function resizeCanvas() {
   canvas.width = window.innerWidth * devicePixelRatio;
   canvas.height = window.innerHeight * devicePixelRatio;
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
 }
+
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function createParticle() {
+  return {
+    x: random(0, window.innerWidth),
+    y: random(-window.innerHeight, 0),
+    size: random(2, 5),
+    speed: random(.5, 1.5),
+    drift: random(-.5, .5),
+    angle: random(0, 6.28),
+    rotation: random(-.04, .04),
+    alpha: random(.35, .8)
+  };
+}
 
 function setSeason(value) {
   season = value;
   particles = [];
-  const count = value === "off" ? 0 : value === "fireworks" ? 65 : 45;
+  fireworksTimer = 0;
+
+  const count = value === "off" ? 0 : 55;
 
   for (let i = 0; i < count; i++) {
+    const p = createParticle();
+
+    if (value === "summer") {
+      p.y = random(0, window.innerHeight);
+      p.speed = random(.3, 1);
+    }
+
+    particles.push(p);
+  }
+
+  if (!animationFrame) animateSeason();
+}
+
+function drawParticle(p) {
+  ctx.globalAlpha = p.alpha;
+
+  if (season === "spring") {
+    // Floating flower petals
+    p.x += Math.sin(p.angle) * 1.1 + p.drift;
+    p.y += p.speed * .65;
+    p.angle += .025;
+    p.rotation += .015;
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.fillStyle = "#e8b6e9";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.size * .7, p.size * 1.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    if (p.y > window.innerHeight + 15) {
+      p.y = -15;
+      p.x = random(0, window.innerWidth);
+    }
+
+  } else if (season === "summer") {
+    // Glowing light particles floating upwards
+    p.y -= p.speed;
+    p.x += Math.sin(p.angle) * .5;
+    p.angle += .02;
+
+    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
+    glow.addColorStop(0, "rgba(231,210,255,.9)");
+    glow.addColorStop(1, "rgba(181,138,255,0)");
+
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.y < -15) {
+      p.y = window.innerHeight + 15;
+      p.x = random(0, window.innerWidth);
+    }
+
+  } else if (season === "autumn") {
+    // Rotating autumn leaves
+    p.y += p.speed * 1.5;
+    p.x += Math.sin(p.angle) * 1.8;
+    p.angle += .035;
+    p.rotation += .045;
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.fillStyle = "#bd8963";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.size * 1.5, p.size * .7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    if (p.y > window.innerHeight + 15) {
+      p.y = -15;
+      p.x = random(0, window.innerWidth);
+    }
+
+  } else if (season === "winter") {
+    // Soft drifting snow
+    p.y += p.speed * .8;
+    p.x += Math.sin(p.angle) * .8 + p.drift;
+    p.angle += .012;
+
+    ctx.fillStyle = "#eeeaff";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * .65, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.y > window.innerHeight + 10) {
+      p.y = -10;
+      p.x = random(0, window.innerWidth);
+    }
+  }
+
+  ctx.globalAlpha = 1;
+}
+
+function createFirework() {
+  const x = random(80, window.innerWidth - 80);
+  const y = random(70, window.innerHeight * .55);
+  const hue = random(255, 290);
+
+  for (let i = 0; i < 32; i++) {
+    const angle = (Math.PI * 2 * i) / 32;
+    const speed = random(1, 3.2);
+
     particles.push({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      size: Math.random() * 3 + 1,
-      speed: Math.random() * 1.2 + .3,
-      drift: (Math.random() - .5) * 1.2,
-      alpha: Math.random() * .5 + .2,
-      angle: Math.random() * 6.28
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      size: random(1, 3),
+      hue
     });
   }
-  if (!animationFrame) animateSeason();
 }
 
 function animateSeason() {
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-  if (season !== "off") {
+  if (season === "fireworks") {
+    fireworksTimer++;
+
+    if (fireworksTimer > 65) {
+      createFirework();
+      fireworksTimer = 0;
+    }
+
     particles.forEach(p => {
-      p.y += p.speed;
-      p.x += p.drift;
-      p.angle += .01;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += .018;
+      p.life -= .009;
 
-      if (p.y > window.innerHeight + 10) {
-        p.y = -10;
-        p.x = Math.random() * window.innerWidth;
-      }
-      if (p.x > window.innerWidth + 10) p.x = -10;
-      if (p.x < -10) p.x = window.innerWidth + 10;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = `hsl(${p.hue}, 75%, 80%)`;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = "#b58aff";
 
-      ctx.globalAlpha = p.alpha;
-
-      if (season === "winter") {
-        ctx.fillStyle = "#eeeaff";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (season === "spring") {
-        ctx.fillStyle = "#e7b6e8";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * .8, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (season === "summer") {
-        ctx.fillStyle = "#d9c5ff";
-        ctx.fillRect(p.x, p.y, 2, 2);
-      } else if (season === "autumn") {
-        ctx.fillStyle = "#b98b68";
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
-        ctx.restore();
-      } else if (season === "fireworks") {
-        ctx.fillStyle = "#c6a2ff";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
     });
+
+    ctx.shadowBlur = 0;
+    particles = particles.filter(p => p.life > 0);
+
+  } else if (season !== "off") {
+    particles.forEach(drawParticle);
   }
 
   ctx.globalAlpha = 1;
   animationFrame = requestAnimationFrame(animateSeason);
+}
+;
 }
 
 /* LOCAL GUESTBOOK */
