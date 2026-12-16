@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08060d">
+<title>YFRKD — Official Artist Website</title>
+<meta name="description" content="Official website of YFRKD — Phonk Artist and Songwriter from Dortmund, Germany.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #08060d;
+  --panel: #100b19;
+  --panel2: #171020;
+  --purple: #a855f7;
+  --violet: #7c3aed;
+  --light: #d8b4fe;
+  --white: #f7f2ff;
+  --muted: #a69ab4;
+  --border: rgba(168,85,247,.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(124,58,237,.15), transparent 38%),
+    radial-gradient(ellipse at 85% 75%, rgba(168,85,247,.10), transparent 38%);
+}
+
+button, a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 5%;
+  background: rgba(8,6,13,.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 25px;
+  letter-spacing: 3px;
+  color: var(--white);
+  text-shadow: 0 0 18px rgba(168,85,247,.8);
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.nav button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: .25s;
+  padding: 9px 0;
+}
+
+.nav button:hover,
+.nav button.active {
+  color: var(--light);
+  text-shadow: 0 0 12px var(--purple);
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  color: var(--light);
+}
+
+main {
+  padding-top: 76px;
+  min-height: 100vh;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  animation: appear .45s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+  padding: 75px 0;
+}
+
+.eyebrow {
+  color: var(--light);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 88px);
+  line-height: 1.1;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: clamp(27px, 4vw, 43px);
+  margin-bottom: 22px;
+  letter-spacing: 2px;
+}
+
+h3 {
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #c9bfd3;
+  line-height: 1.8;
+  margin-bottom: 17px;
+}
+
+.purple {
+  color: var(--purple);
+  text-shadow: 0 0 22px rgba(168,85,247,.5);
+}
+
+.hero {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(8,6,13,.96), rgba(8,6,13,.58), rgba(8,6,13,.83)),
+    linear-gradient(0deg, var(--bg), transparent 40%),
+    url("assets/yfrkd-banner.webp") center/cover no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  right: -120px;
+  top: 15%;
+  border-radius: 50%;
+  background: rgba(124,58,237,.16);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.hero-content {
+  width: min(1120px, 90%);
+  margin: auto;
+  padding: 80px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  max-width: 800px;
+}
+
+.hero-subtitle {
+  font-size: 25px;
+  color: var(--light);
+  margin: 23px 0 12px;
+  letter-spacing: 2px;
+}
+
+.hero-description {
+  max-width: 560px;
+  font-size: 21px;
+}
+
+.motto {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: var(--light);
+  margin-top: 38px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border: 1px solid var(--purple);
+  border-radius: 5px;
+  background: var(--purple);
+  color: #100719;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--light);
+  box-shadow: 0 0 24px rgba(168,85,247,.25);
+  transform: translateY(-2px);
+}
+
+.btn.outline {
+  background: transparent;
+  color: var(--light);
+}
+
+.btn.outline:hover {
+  background: var(--purple);
+  color: #100719;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+
+.section-heading p {
+  max-width: 620px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 27px;
+  background: linear-gradient(145deg, rgba(23,16,32,.96), rgba(12,9,18,.96));
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: rgba(168,85,247,.7);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(124,58,237,.12);
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card-tag {
+  color: var(--purple);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.about-intro {
+  font-size: 25px;
+  color: var(--light);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.about-block {
+  border-left: 2px solid var(--purple);
+  padding: 5px 0 5px 23px;
+  margin: 35px 0;
+}
+
+.about-block h3 {
+  color: var(--light);
+}
+
+.quote {
+  margin-top: 45px;
+  padding: 35px;
+  border: 1px solid var(--border);
+  background: linear-gradient(120deg, rgba(124,58,237,.16), rgba(16,11,25,.5));
+  text-align: center;
+  border-radius: 9px;
+}
+
+.quote strong {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(18px, 3vw, 28px);
+  letter-spacing: 4px;
+  color: var(--light);
+  text-shadow: 0 0 20px var(--purple);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.track-info {
+  flex: 1;
+}
+
+.track-number {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--purple);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.status {
+  display: inline-block;
+  color: var(--light);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  border-radius: 3px;
+  margin-top: 10px;
+}
+
+.project-feature {
+  padding: 45px;
+  background:
+    linear-gradient(110deg, rgba(8,6,13,.97), rgba(35,16,55,.84)),
+    radial-gradient(circle at 90% 50%, rgba(168,85,247,.25), transparent 50%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.project-feature h3 {
+  font-size: 23px;
+  color: var(--light);
+}
+
+.gallery-placeholder {
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed rgba(168,85,247,.45);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(124,58,237,.12), rgba(16,11,25,.6));
+  color: var(--muted);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 20px;
+}
+
+.info-line {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.info-line span:first-child {
+  color: var(--muted);
+}
+
+.info-line span:last-child {
+  color: var(--light);
+  text-align: right;
+}
+
+.contact-box {
+  text-align: center;
+  padding: 45px 25px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(124,58,237,.14), rgba(16,11,25,.7));
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.footer-brand {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--light);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.footer small {
+  font-size: 13px;
+}
+
+@media (max-width: 950px) {
+  .nav {
+    gap: 13px;
+  }
+  .nav button {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    min-height: 68px;
+    padding: 10px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    padding: 18px 5% 25px;
+    background: rgba(8,6,13,.98);
+    border-bottom: 1px solid var(--border);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .nav.open {
+    display: grid;
+  }
+
+  .nav button {
+    text-align: left;
+    padding: 13px 8px;
+    font-size: 10px;
+    border-bottom: 1px solid rgba(168,85,247,.12);
+  }
+
+  main {
+    padding-top: 68px;
+  }
+
+  .page {
+    min-height: calc(100vh - 68px);
+  }
+
+  .hero {
+    min-height: calc(100vh - 68px);
+    background-position: 60% center;
+  }
+
+  .container {
+    padding: 55px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-feature {
+    padding: 27px;
+  }
+
+  .track {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .info-line {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-description {
+    font-size: 19px;
+  }
+
+  .motto {
+    letter-spacing: 3px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="#" class="logo" onclick="showPage('home'); return false;">
+    YFRKD<span>.</span>
+  </a>
+
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menü öffnen">
+    MENU ☰
+  </button>
+
+  <nav class="nav" id="navigation">
+    <button class="active" data-page="home" onclick="showPage('home')">HOME</button>
+    <button data-page="music" onclick="showPage('music')">MUSIC</button>
+    <button data-page="about" onclick="showPage('about')">ABOUT ME</button>
+    <button data-page="projects" onclick="showPage('projects')">PROJECTS</button>
+    <button data-page="news" onclick="showPage('news')">NEWS</button>
+    <button data-page="gallery" onclick="showPage('gallery')">GALLERY</button>
+    <button data-page="press" onclick="showPage('press')">PRESS KIT</button>
+    <button data-page="contact" onclick="showPage('contact')">CONTACT</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">OFFICIAL ARTIST WEBSITE</div>
+      <h1>WELCOME TO<br><span class="purple">YFRKD</span></h1>
+      <div class="hero-subtitle">PHONK ARTIST · SONGWRITER</div>
+      <p class="hero-description">
+        Welcome to my world. Discover my music, my projects
+        and the story behind the name.
+      </p>
+      <div class="actions">
+        <button class="btn" onclick="showPage('music')">DISCOVER MY MUSIC</button>
+        <button class="btn outline" onclick="showPage('about')">ABOUT YFRKD</button>
+      </div>
+      <div class="motto">DREAM BIG. STAY REAL.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="page" id="music">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">THE SOUND OF YFRKD</div>
+      <h2>MY <span class="purple">MUSIC</span></h2>
+      <p>
+        Dark atmospheres. Deep bass. Powerful energy.
+        Explore my musical world and discover my sound.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <span class="card-tag">RELEASE / PROJECT</span>
+        <div class="track">
+          <div class="track-info">
+            <div class="track-number">01 / YFRKD</div>
+            <h3>NACHT OHNE ZIEL</h3>
+            <p>A project from my musical journey.</p>
+            <span class="status">RELEASE PROJECT</span>
+          </div>
+          <a class="btn outline" target="_blank"
+             href="https://soundcloud.com/search?q=YFRKD%20Nacht%20ohne%20Ziel">
+             LISTEN
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">SOUND / NIGHTDRIVE</span>
+        <div class="track">
+          <div class="track-info">
+            <div class="track-number">02 / YFRKD</div>
+            <h3>RUSSIAN NIGHT</h3>
+            <p>Russian-inspired Phonk and night-drive energy.</p>
+            <span class="status">SOUNDCLOUD PROJECT</span>
+          </div>
+          <a class="btn outline" target="_blank"
+             href="https://soundcloud.com/search?q=YFRKD%20Russian%20Night">
+             LISTEN
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">INSTRUMENTAL</span>
+        <div class="track">
+          <div class="track-info">
+            <div class="track-number">03 / YFRKD</div>
+            <h3>ZERO LIMITS</h3>
+            <p>Driving beats and a powerful sound.</p>
+            <span class="status">MUSIC PROJECT</span>
+          </div>
+          <a class="btn outline" target="_blank"
+             href="https://soundcloud.com/search?q=YFRKD%20Zero%20Limits">
+             LISTEN
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">INSTRUMENTAL</span>
+        <div class="track">
+          <div class="track-info">
+            <div class="track-number">04 / YFRKD</div>
+            <h3>NO BRAKES</h3>
+            <p>Energy, bass and a sound made for the road.</p>
+            <span class="status">MUSIC PROJECT</span>
+          </div>
+          <a class="btn outline" target="_blank"
+             href="https://soundcloud.com/search?q=YFRKD%20No%20Brakes">
+             LISTEN
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <a class="btn" target="_blank" href="https://soundcloud.com/search?q=YFRKD">
+        FIND YFRKD ON SOUNDCLOUD
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section class="page" id="about">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">THE PERSON BEHIND THE NAME</div>
+      <h2>ABOUT <span class="purple">ME</span></h2>
+      <p class="about-intro">
+        More than just a name. More than just music.
+        This is my story.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <h3>WHO I AM</h3>
+      <p>
+        Mein Name ist YFRKD. Ich wurde am 15. Oktober 2001 geboren
+        und komme aus Dortmund, Deutschland. Hinter diesem
+        Künstlernamen steckt ein Mensch mit großen Träumen,
+        eigenen Vorstellungen und dem Wunsch, etwas Eigenes aufzubauen.
+      </p>
+      <p>
+        Musik ist für mich mehr als nur ein paar Beats und Melodien.
+        Sie ist eine Möglichkeit, Gefühle, Gedanken und Ideen in
+        einen eigenen Sound zu verwandeln. Ich möchte Musik erschaffen,
+        die Menschen mitnimmt, Energie vermittelt und im Kopf bleibt.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <h3>MY SOUND</h3>
+      <p>
+        Musikalisch bewege ich mich hauptsächlich im Bereich Phonk,
+        insbesondere Russian Drift Phonk, Nightdrive und energiegeladene
+        elektronische Sounds.
+      </p>
+      <p>
+        Ich liebe tiefe 808-Bässe, markante Kicks, dunkle Atmosphären
+        und kraftvolle Drops. Meine Musik soll dieses besondere Gefühl
+        vermitteln, nachts unterwegs zu sein, die Stadtlichter
+        vorbeiziehen zu sehen und für einen Moment alles um sich
+        herum zu vergessen.
+      </p>
+      <p>
+        Dabei möchte ich mich nicht auf einen einzigen Sound festlegen.
+        Ich probiere Neues aus, entwickle meine Ideen weiter und suche
+        ständig nach meinem eigenen musikalischen Wiedererkennungswert.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <h3>THE PERSON BEHIND THE ARTIST</h3>
+      <p>
+        Ich bin jemand, der große Ziele hat und daran glaubt,
+        dass man auch ohne perfekten Start etwas aufbauen kann.
+        Nicht alles läuft immer nach Plan, aber genau darum geht es:
+        weitermachen, lernen und seinen eigenen Weg finden.
+      </p>
+      <p>
+        Ich möchte nicht einfach nur irgendein Künstler sein,
+        der Musik veröffentlicht. Ich möchte mir Schritt für Schritt
+        eine eigene Identität aufbauen – mit einem eigenen Sound,
+        einem eigenen Stil und einer Community, die meine Musik feiert.
+      </p>
+      <p>
+        Für mich zählt nicht nur, wie viele Menschen einen Song hören.
+        Es zählt auch, dass etwas davon hängen bleibt.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <h3>MY JOURNEY</h3>
+      <p>
+        Als unabhängiger Künstler und Songwriter arbeite ich daran,
+        YFRKD immer weiterzuentwickeln. Ich veröffentliche meine Musik,
+        experimentiere mit neuen Sounds und setze meine kreativen
+        Vorstellungen in eigene Projekte um.
+      </p>
+      <p>
+        Als Künstler bei Music For Lifestyle (MFL) ist Musik ein
+        wichtiger Teil meines Weges. Ich stehe noch am Anfang meiner
+        Reise, aber meine Ziele sind größer als nur der nächste Release.
+      </p>
+      <p>
+        Ich weiß, dass Erfolg Zeit braucht. Deshalb konzentriere ich
+        mich darauf, meinen eigenen Weg zu gehen und mich von Release
+        zu Release weiterzuentwickeln.
+      </p>
+    </div>
+
+    <div class="quote">
+      <div class="eyebrow">MY MOTTO</div>
+      <strong>DREAM BIG. STAY REAL.</strong>
+      <p style="margin-top:20px">
+        Träume groß, bleib dir selbst treu und vergiss niemals,
+        wo du angefangen hast.
+      </p>
+      <p class="purple">This is YFRKD. And this is only the beginning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page" id="projects">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">BEYOND THE MUSIC</div>
+      <h2>MY <span class="purple">PROJECTS</span></h2>
+      <p>
+        Different ideas. One identity. The journey of YFRKD.
+      </p>
+    </div>
+
+    <div class="project-feature">
+      <span class="card-tag">UPCOMING MUSIC PROJECT</span>
+      <h3>NIGHTDRIVE TAPE VOL. 1</h3>
+      <p>
+        Ein eigenes Musikprojekt mit Nightdrive-Vibes,
+        dunklen Atmosphären und energiegeladenem Phonk.
+        Eine Sammlung verschiedener Sounds, die den YFRKD-Stil
+        weiterentwickeln soll.
+      </p>
+      <span class="status">IN DEVELOPMENT</span>
+    </div>
+
+    <div class="grid" style="margin-top:22px">
+      <div class="card">
+        <span class="card-tag">ARTIST IDENTITY</span>
+        <h3>YFRKD MUSIC</h3>
+        <p>
+          Eine eigene musikalische Identität mit Wiedererkennungswert,
+          visueller Handschrift und einem unverwechselbaren Sound.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">CREATIVE VISION</span>
+        <h3>THE NEXT CHAPTER</h3>
+        <p>
+          Neue Musik, neue Ideen und neue Möglichkeiten.
+          Die Reise geht weiter – Schritt für Schritt.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="page" id="news">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">LATEST UPDATES</div>
+      <h2>YFRKD <span class="purple">NEWS</span></h2>
+      <p>
+        Neuigkeiten, musikalische Entwicklungen und kommende Projekte.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="card-tag">MUSIC</span>
+        <h3>NEW SOUNDS. NEW IDEAS.</h3>
+        <p>
+          YFRKD arbeitet kontinuierlich an neuen Sounds und musikalischen
+          Ideen. Weitere Updates folgen hier.
+        </p>
+        <span class="status">UPDATES COMING SOON</span>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">NEXT PROJECT</span>
+        <h3>NIGHTDRIVE TAPE VOL. 1</h3>
+        <p>
+          Das nächste größere Nightdrive-Projekt befindet sich
+          in der Entwicklung.
+        </p>
+        <span class="status">IN DEVELOPMENT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="gallery">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">VISUAL WORLD</div>
+      <h2>THE <span class="purple">GALLERY</span></h2>
+      <p>
+        Einblicke in die visuelle Welt von YFRKD.
+        Artwork, Musik und die Ästhetik hinter dem Projekt.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="gallery-placeholder">
+        YFRKD ARTWORK<br><br>
+        IMAGE COMING SOON
+      </div>
+      <div class="gallery-placeholder">
+        NIGHTDRIVE VISUALS<br><br>
+        IMAGE COMING SOON
+      </div>
+      <div class="gallery-placeholder">
+        MUSIC COVERS<br><br>
+        IMAGE COMING SOON
+      </div>
+      <div class="gallery-placeholder">
+        BEHIND THE ARTIST<br><br>
+        IMAGE COMING SOON
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS KIT -->
+<section class="page" id="press">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">ARTIST INFORMATION</div>
+      <h2>PRESS <span class="purple">KIT</span></h2>
+      <p>
+        Die wichtigsten Informationen über den Künstler YFRKD
+        auf einen Blick.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="info-line">
+        <span>Artist Name</span>
+        <span>YFRKD</span>
+      </div>
+      <div class="info-line">
+        <span>Real Name</span>
+        <span>Not published</span>
+      </div>
+      <div class="info-line">
+        <span>Born</span>
+        <span>15 October 2001</span>
+      </div>
+      <div class="info-line">
+        <span>Origin</span>
+        <span>Dortmund, Germany</span>
+      </div>
+      <div class="info-line">
+        <span>Occupation</span>
+        <span>Phonk Artist · Songwriter</span>
+      </div>
+      <div class="info-line">
+        <span>Genres</span>
+        <span>Phonk · Russian Drift Phonk · Nightdrive</span>
+      </div>
+      <div class="info-line">
+        <span>Artist Network</span>
+        <span>Music For Lifestyle (MFL)</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn outline" target="_blank"
+         href="https://musicforlifestyle.de/kuenstler.html">
+        MUSIC FOR LIFESTYLE
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">GET IN TOUCH</div>
+      <h2>CONTACT <span class="purple">YFRKD</span></h2>
+      <p>
+        Für musikalische Anfragen, Kooperationen und andere
+        Nachrichten kannst du mich über meine Social-Media-Kanäle erreichen.
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <div class="eyebrow">LET'S CONNECT</div>
+      <h2>LET'S BUILD <span class="purple">SOMETHING.</span></h2>
+      <p>
+        Follow the journey. Discover the music.
+        Be part of the next chapter.
+      </p>
+
+      <div class="actions" style="justify-content:center">
+        <a class="btn" target="_blank"
+           href="https://www.instagram.com/yfrkd.music/">
+          INSTAGRAM
+        </a>
+        <a class="btn outline" target="_blank"
+           href="https://soundcloud.com/search?q=YFRKD">
+          SOUNDCLOUD
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">YFRKD — OFFICIAL</div>
+  <small>© <span id="year"></span> YFRKD. All rights reserved.</small>
+  <small>DREAM BIG. STAY REAL.</small>
+</footer>
+
+<script>
+const pageNames = [
+  "home", "music", "about", "projects",
+  "news", "gallery", "press", "contact"
+];
+
+function showPage(pageName) {
+  if (!pageNames.includes(pageName)) return;
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageName).classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === pageName
+    );
+  });
+
+  document.getElementById("navigation").classList.remove("open");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  history.replaceState(null, "", "#" + pageName);
+}
+
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("open");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const initialPage = window.location.hash.replace("#", "");
+if (pageNames.includes(initialPage)) {
+  showPage(initialPage);
+}
+</script>
+
+</body>
+</html>
