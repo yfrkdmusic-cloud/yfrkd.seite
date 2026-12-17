@@ -821,6 +821,68 @@ details p{color:#e0d5e9;font-size:13px;line-height:1.9;margin:14px 0 0}
     transition-duration:.01ms!important;
   }
 }
+
+/* COUNTDOWN: subtle animated side flames */
+.countdown-card{isolation:isolate}
+.countdown-flames{position:absolute;inset:8px 0;z-index:0;pointer-events:none;opacity:.72;overflow:hidden}
+.countdown-flames span{
+  position:absolute;bottom:-18px;width:17px;height:78px;border-radius:60% 40% 55% 45%;
+  background:linear-gradient(to top,rgba(168,85,247,0),rgba(192,132,252,.08) 24%,rgba(255,132,64,.28) 62%,rgba(255,207,145,.48));
+  filter:blur(7px);transform-origin:50% 100%;animation:sideFlame 2.8s ease-in-out infinite alternate
+}
+.countdown-flames span:nth-child(1){left:2px;height:84px;animation-delay:-.4s}
+.countdown-flames span:nth-child(2){left:12px;height:58px;animation-delay:-1.3s}
+.countdown-flames span:nth-child(3){left:23px;height:72px;animation-delay:-.8s}
+.countdown-flames span:nth-child(4){right:2px;height:84px;animation-delay:-1.1s}
+.countdown-flames span:nth-child(5){right:12px;height:58px;animation-delay:-.2s}
+.countdown-flames span:nth-child(6){right:23px;height:72px;animation-delay:-1.7s}
+.countdown-card>*:not(.countdown-flames){position:relative;z-index:1}
+@keyframes sideFlame{0%{transform:scaleX(.72) scaleY(.78) skewX(-5deg);opacity:.45}50%{transform:scaleX(1.12) scaleY(1.08) skewX(5deg);opacity:.82}100%{transform:scaleX(.82) scaleY(.9) skewX(-3deg);opacity:.55}}
+
+/* YFRKD SUPPORTERS PAGE */
+.supporters-container{max-width:1120px}
+.supporters-section-title{margin:0 0 19px;text-align:center;color:var(--purple2);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em}
+.supporters-top-grid,.supporters-lower-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.supporters-top-grid{margin-bottom:45px}
+.y-supporter{height:285px;min-width:0;perspective:1200px;animation:ySupporterAppear .8s ease both}
+.y-supporter:nth-child(2){animation-delay:.12s}.y-supporter:nth-child(3){animation-delay:.24s}
+@keyframes ySupporterAppear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.y-supporter-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.2,.75,.2,1)}
+.y-supporter.flipped .y-supporter-inner{transform:rotateY(180deg)}
+.y-supporter-face{position:absolute;inset:0;overflow:hidden;border:1px solid rgba(190,145,255,.23);border-radius:20px;background:linear-gradient(145deg,rgba(31,20,43,.96),rgba(13,10,19,.98));box-shadow:0 12px 35px rgba(0,0,0,.28),inset 0 0 25px rgba(168,85,247,.045);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.y-supporter-face:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:var(--y-glow,rgba(168,85,247,.17));filter:blur(55px);top:-90px;right:-70px;pointer-events:none}
+.y-supporter-front{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:19px 13px;text-align:center;cursor:pointer}
+.y-rank{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--y-accent,#c4a0ff);margin-bottom:13px}
+.y-symbol{font-size:29px;margin-bottom:12px;filter:drop-shadow(0 0 12px var(--y-accent,#a855f7))}
+.y-avatar{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:#fff;background:linear-gradient(145deg,#6e36a1,#241333);border:1px solid var(--y-accent,#a855f7);box-shadow:0 0 23px var(--y-glow,rgba(168,85,247,.3));margin-bottom:14px}
+.y-name{font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.y-handle{font-size:12px;color:var(--muted);margin-top:5px}
+.y-flip-hint{font-size:9px;color:#9c8da9;margin-top:17px;letter-spacing:1px}
+.y-supporter-back{transform:rotateY(180deg);padding:20px 15px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.y-supporter-back h4{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:1px;color:var(--y-accent,#c4a0ff);margin:0 0 10px}
+.y-supporter-back p{color:#c4b8ce;font-size:11px;line-height:1.55;margin:0 0 14px}
+.y-socials{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.y-socials a{text-decoration:none;color:#f5eaff;border:1px solid rgba(195,155,255,.3);background:rgba(168,85,247,.12);border-radius:30px;padding:7px 10px;font-size:10px;font-weight:700;transition:.2s ease}
+.y-socials a:hover{background:rgba(168,85,247,.3);border-color:var(--purple2);transform:translateY(-2px)}
+.y-flip-back{margin-top:14px;border:0;background:transparent;color:var(--purple2);font:inherit;font-size:10px;cursor:pointer;letter-spacing:1px}
+.y-supporter.gold{--y-accent:#f3cb73;--y-glow:rgba(235,185,75,.22)}
+.y-supporter.silver{--y-accent:#c8c8e8;--y-glow:rgba(190,190,235,.2)}
+.y-supporter.violet{--y-accent:#c18cff;--y-glow:rgba(168,85,247,.22)}
+.more-title{margin-top:0}
+.supporters-footnote{text-align:center;margin-top:55px;color:#756780;font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:3px}
+@media(max-width:850px){.supporters-top-grid,.supporters-lower-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .countdown-flames span{width:13px;filter:blur(8px);opacity:.65}
+ .supporters-top-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:13px;padding:3px 2px 15px;scrollbar-width:none}
+ .supporters-top-grid::-webkit-scrollbar{display:none}
+ .supporters-top-grid .y-supporter{flex:0 0 78%;max-width:270px;scroll-snap-align:center}
+ .supporters-lower-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .y-supporter{height:270px}.supporters-lower-grid .y-supporter{height:265px}
+ .y-name{font-size:14px}.y-supporter-back p{font-size:10px}
+}
+@media(max-width:360px){.supporters-lower-grid{grid-template-columns:1fr}.supporters-lower-grid .y-supporter{height:250px}}
+@media(prefers-reduced-motion:reduce){.y-supporter,.countdown-flames span{animation:none!important}.y-supporter-inner{transition:none!important}}
+
 </style>
 </head>
 
@@ -850,6 +912,7 @@ details p{color:#e0d5e9;font-size:13px;line-height:1.9;margin:14px 0 0}
       <button data-page="projects" onclick="showPage('projects')" data-de="Projekte" data-en="Projects">Projekte</button>
       <button data-page="faq" onclick="showPage('faq')" data-de="Fragen & Antworten" data-en="Q&A">Fragen & Antworten</button>
       <button data-page="contact" onclick="showPage('contact')" data-de="Kontakt" data-en="Contact">Kontakt</button>
+      <button data-page="supporters" onclick="showPage('supporters')" data-de="Supporter" data-en="Supporters">Supporter</button>
     </nav>
 
     <div class="header-actions">
@@ -899,6 +962,7 @@ details p{color:#e0d5e9;font-size:13px;line-height:1.9;margin:14px 0 0}
 
   <div class="container" style="padding-top:5px">
     <div class="countdown-card">
+      <div class="countdown-flames" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="countdown-top">
         <div>
           <div class="countdown-label" data-de="Nächstes Release" data-en="Upcoming Release">Nächstes Release</div>
@@ -1344,6 +1408,51 @@ details p{color:#e0d5e9;font-size:13px;line-height:1.9;margin:14px 0 0}
   </div>
 </section>
 
+<!-- YFRKD SUPPORTERS -->
+<section class="page" id="supporters">
+  <div class="container supporters-container">
+    <div class="section-heading">
+      <div class="eyebrow" data-de="Menschen, die an YFRKD glauben" data-en="The people who believe in YFRKD">Menschen, die an YFRKD glauben</div>
+      <h2><span class="gradient-text">YFRKD</span> SUPPORTERS</h2>
+      <p data-de="Hinter jedem Schritt nach vorne stehen Menschen, die an dich glauben. Diese Seite ist den Menschen gewidmet, die mich unterstützen."
+         data-en="Behind every step forward are people who believe in you. This page is dedicated to the people who stand beside me.">
+        Hinter jedem Schritt nach vorne stehen Menschen, die an dich glauben. Diese Seite ist den Menschen gewidmet, die mich unterstützen.
+      </p>
+    </div>
+    <h3 class="supporters-section-title" data-de="TOP SUPPORTER" data-en="TOP SUPPORTERS">TOP SUPPORTER</h3>
+    <div class="supporters-top-grid">
+      <article class="y-supporter gold"><div class="y-supporter-inner">
+        <div class="y-supporter-face y-supporter-front"><div class="y-rank">TOP 01</div><div class="y-symbol">👑</div><div class="y-avatar">LS</div><div class="y-name">Little Sister</div><div class="y-handle">@lyxbvi</div><div class="y-flip-hint" data-de="ANTIPPEN ZUM ENTDECKEN" data-en="TAP TO DISCOVER">ANTIPPEN ZUM ENTDECKEN</div></div>
+        <div class="y-supporter-face y-supporter-back"><h4>MY LITTLE SISTER</h4><p data-de="Meine kleine Schwester, wichtig für mich, starke Unterstützung, kurze, ehrliche Worte, viel Herz." data-en="My little sister, someone very important to me. Always supportive, honest and full of heart.">Meine kleine Schwester, wichtig für mich, starke Unterstützung, kurze, ehrliche Worte, viel Herz.</p><div class="y-socials"><a href="https://www.instagram.com/lyxbvi?hvrq=bWhleXBlbXVibHZ2" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@lyxbvi?_r=1&_t=ZG-9CIkUGD4DmZ" target="_blank" rel="noopener">TikTok ↗</a></div><button type="button" class="y-flip-back">BACK</button></div>
+      </div></article>
+      <article class="y-supporter silver"><div class="y-supporter-inner">
+        <div class="y-supporter-face y-supporter-front"><div class="y-rank">TOP 02</div><div class="y-symbol">💎</div><div class="y-avatar">DX</div><div class="y-name">Best Friend Duplex</div><div class="y-handle">@duplexcopy</div><div class="y-flip-hint" data-de="ANTIPPEN ZUM ENTDECKEN" data-en="TAP TO DISCOVER">ANTIPPEN ZUM ENTDECKEN</div></div>
+        <div class="y-supporter-face y-supporter-back"><h4>MY BEST FRIEND</h4><p data-de="Duplex, mein bester Freund, immer verlässlich, ehrliche Worte, echter Rückhalt, wichtig in meinem Leben." data-en="Duplex, my best friend. Always reliable, honest and someone I can count on.">Duplex, mein bester Freund, immer verlässlich, ehrliche Worte, echter Rückhalt, wichtig in meinem Leben.</p><div class="y-socials"><a href="https://musicforlifestyle.de/index.html" target="_blank" rel="noopener">MFL ↗</a><a href="https://discord.gg/JsQ2QaZ3Wj" target="_blank" rel="noopener">Discord ↗</a><a href="https://www.instagram.com/duplexcopy?gwpx=OGNvOTQyaWdpNDk3" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@duplexcopy?_r=1&_t=ZG-9CIkk0UiRFP" target="_blank" rel="noopener">TikTok ↗</a><a href="https://youtube.com/@musicforlifestyleofficial?si=EiypA5Vn4u6agt9u" target="_blank" rel="noopener">YouTube ↗</a></div><button type="button" class="y-flip-back">BACK</button></div>
+      </div></article>
+      <article class="y-supporter violet"><div class="y-supporter-inner">
+        <div class="y-supporter-face y-supporter-front"><div class="y-rank">TOP 03</div><div class="y-symbol">✨</div><div class="y-avatar">AJ</div><div class="y-name">Top 3</div><div class="y-handle">@ajniccc__</div><div class="y-flip-hint" data-de="ANTIPPEN ZUM ENTDECKEN" data-en="TAP TO DISCOVER">ANTIPPEN ZUM ENTDECKEN</div></div>
+        <div class="y-supporter-face y-supporter-back"><h4>ALWAYS BELIEVED</h4><p data-de="Jemand aus meiner Vergangenheit, wichtig für mich, hat immer an mich geglaubt und mich ehrlich unterstützt." data-en="Someone from my past, important to me, who always believed in me and offered genuine support.">Jemand aus meiner Vergangenheit, wichtig für mich, hat immer an mich geglaubt und mich ehrlich unterstützt.</p><div class="y-socials"><a href="https://www.instagram.com/ajniccc__?gwpx=MThoeG56YW1penNp" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@official.ajniccc?_r=1&_t=ZG-9CIkuvVPatt" target="_blank" rel="noopener">TikTok ↗</a></div><button type="button" class="y-flip-back">BACK</button></div>
+      </div></article>
+    </div>
+    <h3 class="supporters-section-title more-title" data-de="WEITERE SUPPORTER" data-en="MORE SUPPORTERS">WEITERE SUPPORTER</h3>
+    <div class="supporters-lower-grid">
+      <article class="y-supporter"><div class="y-supporter-inner">
+        <div class="y-supporter-face y-supporter-front"><div class="y-rank">SUPPORTER 04</div><div class="y-symbol">🖤</div><div class="y-avatar">KM</div><div class="y-name">Big Brother</div><div class="y-handle">@k.e.v.i.n.mo</div><div class="y-flip-hint" data-de="ANTIPPEN ZUM ENTDECKEN" data-en="TAP TO DISCOVER">ANTIPPEN ZUM ENTDECKEN</div></div>
+        <div class="y-supporter-face y-supporter-back"><h4>MY BIG BROTHER</h4><p data-de="Mein großer Bruder, wichtig für mich, gibt mir Rückhalt und ist da, wenn ich ihn brauche." data-en="My big brother, someone important to me who has my back whenever I need him.">Mein großer Bruder, wichtig für mich, gibt mir Rückhalt und ist da, wenn ich ihn brauche.</p><div class="y-socials"><a href="https://www.instagram.com/k.e.v.i.n.mo?gwpx=Z2JkMWNoeHZ2Yjdq" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@sleeplessboy98?_r=1&_t=ZG-9CIl0o3VNgX" target="_blank" rel="noopener">TikTok ↗</a></div><button type="button" class="y-flip-back">BACK</button></div>
+      </div></article>
+      <article class="y-supporter"><div class="y-supporter-inner">
+        <div class="y-supporter-face y-supporter-front"><div class="y-rank">SUPPORTER 05</div><div class="y-symbol">⚡</div><div class="y-avatar">R</div><div class="y-name">Little Brother</div><div class="y-handle">@riedrene24</div><div class="y-flip-hint" data-de="ANTIPPEN ZUM ENTDECKEN" data-en="TAP TO DISCOVER">ANTIPPEN ZUM ENTDECKEN</div></div>
+        <div class="y-supporter-face y-supporter-back"><h4>MY LITTLE BROTHER</h4><p data-de="Mein kleiner Bruder, bringt Spaß und gute Laune und ist wichtig für mich." data-en="My little brother, brings fun and good energy, and means a lot to me.">Mein kleiner Bruder, bringt Spaß und gute Laune und ist wichtig für mich.</p><div class="y-socials"><a href="https://www.instagram.com/riedrene24?fqnt=Z2thZ3g3cXVnNG1o" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@rene_r23?_r=1&_t=ZG-9CIl81i1MFF" target="_blank" rel="noopener">TikTok ↗</a></div><button type="button" class="y-flip-back">BACK</button></div>
+      </div></article>
+      <article class="y-supporter"><div class="y-supporter-inner">
+        <div class="y-supporter-face y-supporter-front"><div class="y-rank">SUPPORTER 06</div><div class="y-symbol">🌹</div><div class="y-avatar">RW</div><div class="y-name">Close Friend</div><div class="y-handle">@rvn.whiter0se_</div><div class="y-flip-hint" data-de="ANTIPPEN ZUM ENTDECKEN" data-en="TAP TO DISCOVER">ANTIPPEN ZUM ENTDECKEN</div></div>
+        <div class="y-supporter-face y-supporter-back"><h4>A CLOSE FRIEND</h4><p data-de="Eine enge Freundin von damals, die wichtig in meinem Leben ist." data-en="A close friend from the past who remains important in my life.">Eine enge Freundin von damals, die wichtig in meinem Leben ist.</p><div class="y-socials"><a href="https://www.instagram.com/rvn.whiter0se_?fqnt=NXRmMG9ydmxtbnBl" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@ravenf0x" target="_blank" rel="noopener">TikTok ↗</a></div><button type="button" class="y-flip-back">BACK</button></div>
+      </div></article>
+    </div>
+    <div class="supporters-footnote" data-de="YFRKD · MIT DANKBARKEIT" data-en="YFRKD · BUILT WITH GRATITUDE">YFRKD · MIT DANKBARKEIT</div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -1495,6 +1604,19 @@ setInterval(updateCountdown,1000);
 
 /* FOOTER */
 document.getElementById('year').textContent=new Date().getFullYear();
+
+/* YFRKD SUPPORTER CARDS */
+document.querySelectorAll('.y-supporter').forEach(card=>{
+  const front=card.querySelector('.y-supporter-front');
+  const back=card.querySelector('.y-supporter-back');
+  const backButton=card.querySelector('.y-flip-back');
+  front.addEventListener('click',()=>card.classList.add('flipped'));
+  back.addEventListener('click',event=>{
+    if(event.target.closest('a') || event.target.closest('button')) return;
+    card.classList.remove('flipped');
+  });
+  backButton.addEventListener('click',()=>card.classList.remove('flipped'));
+});
 
 /* INTRO */
 window.addEventListener('load',()=>{
